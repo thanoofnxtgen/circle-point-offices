@@ -506,6 +506,8 @@
       display: flex; flex-direction: column;
       box-shadow: var(--shadow-sm);
       transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .office-card.animate-in {
       animation: fadeUp 380ms var(--ease) backwards;
     }
     .office-card:hover {
@@ -1051,14 +1053,17 @@
     };
 
     /*
-      HOW TO ADD MULTI-ANGLE PHOTOS & YOUTUBE VIDEO TOURS:
-      - photos: Add 1 or more filenames uploaded to your GitHub repo (exact spelling & extension):
-                e.g. photos: ['kba-107-1.jpg', 'kba-107-2.jpg', 'kba-107-3.jpg']
-                The 1st photo is used as the card cover; all angles appear in the swipeable modal gallery.
+      AUTOMATIC PHOTO DISCOVERY (UP TO 8 PHOTOS PER OFFICE — NO HTML EDITS NEEDED):
+      - Simply upload photos to your GitHub repo named: <office-id>-1.jpg through <office-id>-8.jpg
+        (Example: kba-107-1.jpg, kba-107-2.jpg ... kba-107-8.jpg)
+      - Supported extensions automatically detected: .jpg, .jpeg, .webp, .png, and .jpg.jpeg
+      - Works in the repo root folder OR inside a photos/ subfolder.
+      - Whenever you upload or replace photos on GitHub, the website detects them automatically!
       - videoUrl: Paste ANY YouTube video or Shorts link (Unlisted or Public with "Allow embedding" enabled):
-                e.g. 'https://youtu.be/YOUR_VIDEO_ID'
-                or   'https://www.youtube.com/shorts/YOUR_VIDEO_ID'
+                  e.g. 'https://youtu.be/YOUR_VIDEO_ID' or 'https://www.youtube.com/shorts/YOUR_VIDEO_ID'
     */
+    const MAX_PHOTOS_PER_OFFICE = 8;
+    const AUTO_PHOTO_EXTS = ['.jpg', '.jpeg', '.webp', '.png', '.jpg.jpeg'];
     const LISTINGS = [
       // Khansaheb Business Avenue (Main Office) — 11 offices
       { id: 'kba-104', officeNo: '104', floor: '1', status: 'AVAILABLE', rent: 32000, areaSqFt: 150, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photos: ['kba-104-1.jpg.jpeg', 'kba-104-2.jpg.jpeg', 'kba-104-3.jpg.jpeg', 'kba-104-4.jpg.jpeg'], videoUrl: '', notes: 'Furnished office with window view. Multiple angle photos available.' },
@@ -1097,7 +1102,8 @@
       shortlist: loadShortlist(),
       activeDetailId: null,
       detailMedia: 'photo',
-      detailPhotoIdx: 0
+      detailPhotoIdx: 0,
+      initialRenderDone: false
     };
 
     const directBadgeSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
@@ -1493,7 +1499,9 @@
             '<div style="display:none; width:100%; height:100%;">' + blueprintSvg(u) + '</div>'
           : blueprintSvg(u);
 
-        return '<article class="office-card ' + (isBooked ? 'is-booked ' : '') + (picked ? 'is-shortlisted' : '') + '" style="animation-delay:' + delay + 'ms;">' +
+        const animCls = state.initialRenderDone ? '' : ' animate-in';
+        const animStyle = state.initialRenderDone ? '' : ' style="animation-delay:' + delay + 'ms;"';
+        return '<article class="office-card ' + (isBooked ? 'is-booked ' : '') + (picked ? 'is-shortlisted' : '') + animCls + '"' + animStyle + '>' +
           '<div class="card-media" onclick="openDetail(\'' + u.id + '\')">' + media +
             '<div class="card-overlay">' +
               '<div class="overlay-left">' +
@@ -1527,6 +1535,7 @@
           '</div>' +
         '</article>';
       }).join('') + '</div>';
+      state.initialRenderDone = true;
     }
 
     function renderPhotoGallery(u, photos) {
@@ -1822,10 +1831,224 @@
       syncSticky();
     }
 
+    /* ==========================================================================
+       AUTOMATIC MULTI-PHOTO DISCOVERY (SLOTS 1 TO 8 PER OFFICE)
+       ========================================================================== */
+    function detectGitHubRepo() {
+      const host = (window.location.hostname || '').toLowerCase();
+      if (host.endsWith('.github.io')) {
+        const owner = host.slice(0, -'.github.io'.length);
+        const segs = (window.location.pathname || '').split('/').filter(Boolean);
+        const repo = segs.length ? segs[0] : (owner + '.github.io');
+        if (owner && repo) return { owner: owner, repo: repo };
+      }
+      return null;
+    }
+
+    function matchListingPhoto(filename) {
+      const lower = String(filename || '').toLowerCase();
+      for (let i = 0; i < LISTINGS.length; i++) {
+        const u = LISTINGS[i];
+        const prefix = u.id.toLowerCase() + '-';
+        if (lower.indexOf(prefix) !== 0) continue;
+        const rest = lower.slice(prefix.length);
+        const m = rest.match(/^([1-8])\.(jpg\.jpeg|jpeg|jpg|webp|png)$/);
+        if (m) {
+          const slot = parseInt(m[1], 10);
+          if (slot >= 1 && slot <= MAX_PHOTOS_PER_OFFICE) {
+            return { id: u.id, slot: slot, ext: '.' + m[2] };
+          }
+        }
+      }
+      return null;
+    }
+
+    function applyDiscoveredPhotos(photoMap, allowClearMissing) {
+      let anyChanged = false;
+      let activeUnitChanged = false;
+
+      LISTINGS.forEach(function(u) {
+        const found = photoMap[u.id];
+        if (!found) {
+          if (allowClearMissing && Array.isArray(u.photos) && u.photos.length) {
+            u.photos = [];
+            anyChanged = true;
+            if (state.activeDetailId === u.id) activeUnitChanged = true;
+          }
+          return;
+        }
+        const prev = Array.isArray(u.photos) ? u.photos.join('|') : '';
+        const next = found.join('|');
+        if (prev !== next) {
+          u.photos = found;
+          anyChanged = true;
+          if (state.activeDetailId === u.id) activeUnitChanged = true;
+        }
+      });
+
+      if (anyChanged) {
+        renderAll();
+        if (activeUnitChanged && state.activeDetailId) {
+          openDetail(state.activeDetailId, state.detailMedia, true);
+        }
+      }
+    }
+
+    function fetchGitHubDirectory(owner, repo, subPath) {
+      const url = 'https://api.github.com/repos/' + encodeURIComponent(owner) + '/' + encodeURIComponent(repo) + '/contents/' + (subPath ? encodeURIComponent(subPath) : '');
+      return fetch(url, { headers: { 'Accept': 'application/vnd.github+json' } })
+        .then(function(res) {
+          if (!res.ok) throw new Error('GitHub API ' + res.status);
+          return res.json();
+        })
+        .then(function(data) {
+          if (!Array.isArray(data)) throw new Error('Unexpected GitHub API payload');
+          return data;
+        });
+    }
+
+    function discoverViaGitHubApi(repoInfo) {
+      return fetchGitHubDirectory(repoInfo.owner, repoInfo.repo, '')
+        .then(function(rootItems) {
+          const hasPhotosDir = rootItems.some(function(item) {
+            return item && item.type === 'dir' && String(item.name || '').toLowerCase() === 'photos';
+          });
+          if (!hasPhotosDir) return rootItems;
+          return fetchGitHubDirectory(repoInfo.owner, repoInfo.repo, 'photos')
+            .then(function(subItems) { return rootItems.concat(subItems); })
+            .catch(function() { return rootItems; });
+        })
+        .then(function(allItems) {
+          const extPriority = { '.jpg': 1, '.jpeg': 2, '.webp': 3, '.png': 4, '.jpg.jpeg': 5 };
+          const slotsByUnit = {};
+
+          allItems.forEach(function(item) {
+            if (!item || item.type !== 'file' || !item.name || !item.path) return;
+            const match = matchListingPhoto(item.name);
+            if (!match) return;
+            if (!slotsByUnit[match.id]) slotsByUnit[match.id] = {};
+            const existing = slotsByUnit[match.id][match.slot];
+            const prio = extPriority[match.ext] || 99;
+            if (!existing || prio < existing.prio) {
+              const ver = item.sha ? ('?v=' + String(item.sha).slice(0, 7)) : '';
+              slotsByUnit[match.id][match.slot] = { url: item.path + ver, prio: prio };
+            }
+          });
+
+          const photoMap = {};
+          Object.keys(slotsByUnit).forEach(function(id) {
+            const slots = slotsByUnit[id];
+            const ordered = [];
+            for (let s = 1; s <= MAX_PHOTOS_PER_OFFICE; s++) {
+              if (slots[s]) ordered.push(slots[s].url);
+            }
+            if (ordered.length) photoMap[id] = ordered;
+          });
+
+          applyDiscoveredPhotos(photoMap, true);
+          return true;
+        });
+    }
+
+    function probeSingleUrl(url) {
+      return new Promise(function(resolve) {
+        const img = new Image();
+        let settled = false;
+        function done(ok) {
+          if (settled) return;
+          settled = true;
+          img.onload = null;
+          img.onerror = null;
+          resolve(ok ? url : null);
+        }
+        img.onload = function() { done(true); };
+        img.onerror = function() { done(false); };
+        img.src = url;
+      });
+    }
+
+    function probeSlotExtensions(unitId, slot, preferredExt) {
+      const exts = preferredExt
+        ? [preferredExt].concat(AUTO_PHOTO_EXTS.filter(function(e) { return e !== preferredExt; }))
+        : AUTO_PHOTO_EXTS.slice();
+      let idx = 0;
+      function next() {
+        if (idx >= exts.length) return Promise.resolve(null);
+        const ext = exts[idx++];
+        const candidate = unitId + '-' + slot + ext;
+        return probeSingleUrl(candidate).then(function(hit) {
+          if (hit) return { url: hit, ext: ext };
+          return next();
+        });
+      }
+      return next();
+    }
+
+    function probeOfficeFallback(u) {
+      return probeSlotExtensions(u.id, 1, null).then(function(first) {
+        if (!first) return null;
+        const found = [first.url];
+        const prefExt = first.ext;
+        let slot = 2;
+        let misses = 0;
+
+        function nextSlot() {
+          if (slot > MAX_PHOTOS_PER_OFFICE || misses >= 2) {
+            return Promise.resolve(found);
+          }
+          const curSlot = slot++;
+          return probeSlotExtensions(u.id, curSlot, prefExt).then(function(res) {
+            if (res) {
+              found.push(res.url);
+              misses = 0;
+            } else {
+              misses++;
+            }
+            return nextSlot();
+          });
+        }
+        return nextSlot();
+      });
+    }
+
+    function discoverViaFallbackProbe() {
+      const queue = LISTINGS.slice();
+      const concurrency = 4;
+
+      function worker() {
+        if (!queue.length) return Promise.resolve();
+        const u = queue.shift();
+        return probeOfficeFallback(u).then(function(urls) {
+          if (urls && urls.length) {
+            const patch = {};
+            patch[u.id] = urls;
+            applyDiscoveredPhotos(patch, false);
+          }
+          return worker();
+        });
+      }
+
+      const workers = [];
+      for (let i = 0; i < concurrency; i++) workers.push(worker());
+      return Promise.all(workers);
+    }
+
+    function autoDiscoverPhotos() {
+      const ghRepo = detectGitHubRepo();
+      if (ghRepo && window.fetch) {
+        discoverViaGitHubApi(ghRepo).catch(function() {
+          discoverViaFallbackProbe();
+        });
+      } else {
+        discoverViaFallbackProbe();
+      }
+    }
+
     renderGlobalInclusions();
     renderAll();
     checkHashOpen();
     initStickyPerks();
+    autoDiscoverPhotos();
   </script>
 </body>
 </html>
