@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thanoof — Circle Point Business Center L.L.C | Deira, Dubai</title>
   <meta name="description" content="20 curated commercial office suites across Khansaheb Business Avenue (Main) and Al Dana Centre (Branch), Deira, Dubai — Direct from Owner, 0% Commission. Presented by Thanoof." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Thanoof — Circle Point Business Center L.L.C | Deira, Dubai" />
+  <meta property="og:description" content="20 commercial office suites in Deira, Dubai (Khansaheb Business Avenue &amp; Al Dana Centre). Direct from owner · 0% commission · DEWA &amp; high-speed internet included." />
+  <meta property="og:url" content="https://thanoofnxtgen.github.io/circle-point-offices/" />
+  <meta property="og:image" content="https://thanoofnxtgen.github.io/circle-point-offices/kba-104-1.jpg.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -521,6 +527,15 @@
       position: absolute; top: 11px; left: 11px; right: 11px;
       display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; pointer-events: none;
     }
+    .card-photo-count {
+      position: absolute; bottom: 10px; right: 10px;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 9px; border-radius: 999px;
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+      background: rgba(5, 13, 26, 0.82); color: #F2EFE9;
+      border: 1px solid rgba(226, 198, 140, 0.36);
+      backdrop-filter: blur(6px); pointer-events: none;
+    }
     .overlay-left { display: flex; flex-wrap: wrap; gap: 5px; }
 
     .shortlist-btn {
@@ -543,7 +558,13 @@
     .badge-available::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--emerald-dot); }
     .badge-booked { background: rgba(236, 234, 228, 0.95); color: var(--booked-text); border: 1px solid var(--booked-border); }
     .badge-floor { background: rgba(5, 13, 26, 0.82); color: var(--gold-bright); border: 1px solid rgba(226, 198, 140, 0.34); }
-    .badge-video { background: linear-gradient(135deg, #D5B26E 0%, #B38D45 100%); color: #06101F; border: 1px solid rgba(241, 221, 169, 0.7); }
+    .badge-video {
+      pointer-events: auto; cursor: pointer;
+      background: linear-gradient(135deg, #D5B26E 0%, #B38D45 100%);
+      color: #06101F; border: 1px solid rgba(241, 221, 169, 0.7);
+      transition: filter var(--transition), transform var(--transition);
+    }
+    .badge-video:hover { filter: brightness(1.08); transform: translateY(-1px); }
     .badge-view { background: var(--gold-tint); color: var(--gold-dark); border: 1px solid var(--gold-border); border-radius: 7px; font-size: 10px; }
     .badge-view-none { background: var(--surface-subtle); color: var(--text-muted); border: 1px solid var(--border-hairline); border-radius: 7px; font-size: 10px; font-weight: 600; text-transform: none; }
 
@@ -710,8 +731,67 @@
       border: 1px solid var(--border-strong); background: var(--obsidian); margin-bottom: 18px;
     }
     .detail-bp-wrap svg, .detail-bp-wrap img, .detail-bp-wrap video { width: 100%; max-height: 370px; object-fit: cover; }
+    .yt-frame-wrap {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000000;
+    }
+    .yt-frame-wrap.is-short {
+      aspect-ratio: 9 / 16; max-height: 460px; max-width: 260px;
+      margin: 14px auto; border-radius: 10px; overflow: hidden;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(226, 198, 140, 0.28);
+    }
+    .yt-frame-wrap iframe {
+      position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block;
+    }
+    /* Multi-Photo Gallery Viewer */
+    .gallery-stage {
+      position: relative; background: var(--obsidian);
+      display: flex; align-items: center; justify-content: center;
+      min-height: 240px; max-height: 400px; overflow: hidden;
+      touch-action: pan-y;
+    }
+    .gallery-stage img {
+      width: 100%; height: 370px; max-height: 390px; object-fit: cover; display: block;
+    }
+    @media (max-width: 600px) {
+      .gallery-stage img { height: 260px; }
+    }
+    .gallery-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(5, 13, 26, 0.78); color: #FFFFFF;
+      border: 1px solid rgba(226, 198, 140, 0.45);
+      backdrop-filter: blur(6px);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 20px; line-height: 1; transition: all var(--transition);
+      z-index: 2;
+    }
+    .gallery-nav:hover { background: var(--gold); color: var(--obsidian); border-color: var(--gold-bright); }
+    .gallery-prev { left: 12px; }
+    .gallery-next { right: 12px; }
+    .gallery-counter {
+      position: absolute; bottom: 12px; right: 12px;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(5, 13, 26, 0.82); color: var(--gold-bright);
+      border: 1px solid rgba(226, 198, 140, 0.36);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      backdrop-filter: blur(6px);
+    }
+    .gallery-thumbs {
+      display: flex; gap: 8px; padding: 10px 12px;
+      background: #071324; border-top: 1px solid rgba(198, 162, 91, 0.22);
+      overflow-x: auto; scrollbar-width: thin;
+    }
+    .gallery-thumb {
+      width: 74px; height: 50px; border-radius: 7px; overflow: hidden;
+      border: 2px solid transparent; opacity: 0.62; flex-shrink: 0;
+      transition: all var(--transition); background: var(--obsidian); padding: 0;
+    }
+    .gallery-thumb:hover { opacity: 0.92; border-color: rgba(226, 198, 140, 0.6); }
+    .gallery-thumb.active { opacity: 1; border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+    .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .video-fallback-note {
-      padding: 14px 18px; background: var(--navy-deep); color: #EFECE5; font-size: 12.5px;
+      padding: 13px 18px; background: var(--navy-deep); color: #EFECE5; font-size: 12.5px;
       border-top: 1px solid rgba(198, 162, 91, 0.25);
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
@@ -970,29 +1050,38 @@
       }
     };
 
+    /*
+      HOW TO ADD MULTI-ANGLE PHOTOS & YOUTUBE VIDEO TOURS:
+      - photos: Add 1 or more filenames uploaded to your GitHub repo (exact spelling & extension):
+                e.g. photos: ['kba-107-1.jpg', 'kba-107-2.jpg', 'kba-107-3.jpg']
+                The 1st photo is used as the card cover; all angles appear in the swipeable modal gallery.
+      - videoUrl: Paste ANY YouTube video or Shorts link (Unlisted or Public with "Allow embedding" enabled):
+                e.g. 'https://youtu.be/YOUR_VIDEO_ID'
+                or   'https://www.youtube.com/shorts/YOUR_VIDEO_ID'
+    */
     const LISTINGS = [
       // Khansaheb Business Avenue (Main Office) — 11 offices
-      { id: 'kba-104', officeNo: '104', floor: '1', status: 'AVAILABLE', rent: 32000, areaSqFt: 150, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photoUrl: 'image_1c71eb.png', videoUrl: 'video_1.mp4', notes: 'Furnished office with window view. Includes photo & video tour.' },
-      { id: 'kba-107', officeNo: '107', floor: '1', status: 'AVAILABLE', rent: 36000, areaSqFt: 160, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photoUrl: '', videoUrl: '', notes: '' },
-      { id: 'kba-108', officeNo: '108', floor: '1', status: 'AVAILABLE', rent: 34000, areaSqFt: 160, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photoUrl: '', videoUrl: '', notes: '' },
-      { id: 'kba-113', officeNo: '113', floor: '1', status: 'AVAILABLE', rent: 36000, areaSqFt: 180, windowView: '',          branch: 'Khansaheb Business Avenue', photoUrl: '', videoUrl: '', notes: '' },
-      { id: 'kba-115', officeNo: '115', floor: '1', status: 'AVAILABLE', rent: 36000, areaSqFt: 170, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photoUrl: '', videoUrl: '', notes: '' },
-      { id: 'kba-202', officeNo: '202', floor: '2', status: 'AVAILABLE', rent: 34000, areaSqFt: 150, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photoUrl: '', videoUrl: '', notes: '' },
-      { id: 'kba-204', officeNo: '204', floor: '2', status: 'AVAILABLE', rent: 34000, areaSqFt: 150, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photoUrl: '', videoUrl: '', notes: '' },
-      { id: 'kba-207', officeNo: '207', floor: '2', status: 'AVAILABLE', rent: 34000, areaSqFt: 150, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photoUrl: '', videoUrl: '', notes: '' },
-      { id: 'kba-218-219', officeNo: '218-219', floor: '2', status: 'AVAILABLE', rent: 63000, areaSqFt: 300, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photoUrl: '', videoUrl: '', notes: '' },
-      { id: 'kba-422', officeNo: '422', floor: '4', status: 'AVAILABLE', rent: 26000, areaSqFt: 120, windowView: '',          branch: 'Khansaheb Business Avenue', photoUrl: '', videoUrl: '', notes: '' },
-      { id: 'kba-423', officeNo: '423', floor: '4', status: 'AVAILABLE', rent: 26000, areaSqFt: 120, windowView: '',          branch: 'Khansaheb Business Avenue', photoUrl: '', videoUrl: '', notes: '' },
+      { id: 'kba-104', officeNo: '104', floor: '1', status: 'AVAILABLE', rent: 32000, areaSqFt: 150, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photos: ['kba-104-1.jpg.jpeg', 'kba-104-2.jpg.jpeg', 'kba-104-3.jpg.jpeg', 'kba-104-4.jpg.jpeg'], videoUrl: '', notes: 'Furnished office with window view. Multiple angle photos available.' },
+      { id: 'kba-107', officeNo: '107', floor: '1', status: 'AVAILABLE', rent: 36000, areaSqFt: 160, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photos: [], videoUrl: '', notes: '' },
+      { id: 'kba-108', officeNo: '108', floor: '1', status: 'AVAILABLE', rent: 34000, areaSqFt: 160, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photos: [], videoUrl: '', notes: '' },
+      { id: 'kba-113', officeNo: '113', floor: '1', status: 'AVAILABLE', rent: 36000, areaSqFt: 180, windowView: '',          branch: 'Khansaheb Business Avenue', photos: [], videoUrl: '', notes: '' },
+      { id: 'kba-115', officeNo: '115', floor: '1', status: 'AVAILABLE', rent: 36000, areaSqFt: 170, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photos: [], videoUrl: '', notes: '' },
+      { id: 'kba-202', officeNo: '202', floor: '2', status: 'AVAILABLE', rent: 34000, areaSqFt: 150, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photos: [], videoUrl: '', notes: '' },
+      { id: 'kba-204', officeNo: '204', floor: '2', status: 'AVAILABLE', rent: 34000, areaSqFt: 150, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photos: [], videoUrl: '', notes: '' },
+      { id: 'kba-207', officeNo: '207', floor: '2', status: 'AVAILABLE', rent: 34000, areaSqFt: 150, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photos: [], videoUrl: '', notes: '' },
+      { id: 'kba-218-219', officeNo: '218-219', floor: '2', status: 'AVAILABLE', rent: 63000, areaSqFt: 300, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photos: [], videoUrl: '', notes: '' },
+      { id: 'kba-422', officeNo: '422', floor: '4', status: 'AVAILABLE', rent: 26000, areaSqFt: 120, windowView: '',          branch: 'Khansaheb Business Avenue', photos: [], videoUrl: '', notes: '' },
+      { id: 'kba-423', officeNo: '423', floor: '4', status: 'AVAILABLE', rent: 26000, areaSqFt: 120, windowView: '',          branch: 'Khansaheb Business Avenue', photos: [], videoUrl: '', notes: '' },
       // Al Dana Centre (Branch) — 9 offices
-      { id: 'adc-204', officeNo: '204', floor: '2', status: 'AVAILABLE', rent: 37000, areaSqFt: 165, windowView: 'STREET VIEW', branch: 'Al Dana Centre', photoUrl: '', videoUrl: '', notes: '' },
-      { id: 'adc-212', officeNo: '212', floor: '2', status: 'AVAILABLE', rent: 36000, areaSqFt: 155, windowView: 'SIDE VIEW',   branch: 'Al Dana Centre', photoUrl: '', videoUrl: '', notes: '' },
-      { id: 'adc-214', officeNo: '214', floor: '2', status: 'AVAILABLE', rent: 74000, areaSqFt: 365, windowView: 'SIDE VIEW',   branch: 'Al Dana Centre', photoUrl: '', videoUrl: '', notes: '' },
-      { id: 'adc-227', officeNo: '227', floor: '2', status: 'BOOKED',    rent: 33000, areaSqFt: 135, windowView: '',            branch: 'Al Dana Centre', photoUrl: '', videoUrl: '', notes: '' },
-      { id: 'adc-241', officeNo: '241', floor: '2', status: 'BOOKED',    rent: 32000, areaSqFt: 130, windowView: 'STREET VIEW', branch: 'Al Dana Centre', photoUrl: '', videoUrl: '', notes: '' },
-      { id: 'adc-244', officeNo: '244', floor: '2', status: 'AVAILABLE', rent: 32000, areaSqFt: 125, windowView: '',            branch: 'Al Dana Centre', photoUrl: '', videoUrl: '', notes: '' },
-      { id: 'adc-747', officeNo: '747', floor: '7', status: 'AVAILABLE', rent: 27000, areaSqFt: 105, windowView: '',            branch: 'Al Dana Centre', photoUrl: '', videoUrl: '', notes: '' },
-      { id: 'adc-751', officeNo: '751', floor: '7', status: 'AVAILABLE', rent: 28000, areaSqFt: 145, windowView: '',            branch: 'Al Dana Centre', photoUrl: '', videoUrl: '', notes: '' },
-      { id: 'adc-752', officeNo: '752', floor: '7', status: 'AVAILABLE', rent: 28500, areaSqFt: 120, windowView: '',            branch: 'Al Dana Centre', photoUrl: '', videoUrl: '', notes: '' }
+      { id: 'adc-204', officeNo: '204', floor: '2', status: 'AVAILABLE', rent: 37000, areaSqFt: 165, windowView: 'STREET VIEW', branch: 'Al Dana Centre', photos: [], videoUrl: '', notes: '' },
+      { id: 'adc-212', officeNo: '212', floor: '2', status: 'AVAILABLE', rent: 36000, areaSqFt: 155, windowView: 'SIDE VIEW',   branch: 'Al Dana Centre', photos: [], videoUrl: '', notes: '' },
+      { id: 'adc-214', officeNo: '214', floor: '2', status: 'AVAILABLE', rent: 74000, areaSqFt: 365, windowView: 'SIDE VIEW',   branch: 'Al Dana Centre', photos: [], videoUrl: '', notes: '' },
+      { id: 'adc-227', officeNo: '227', floor: '2', status: 'BOOKED',    rent: 33000, areaSqFt: 135, windowView: '',            branch: 'Al Dana Centre', photos: [], videoUrl: '', notes: '' },
+      { id: 'adc-241', officeNo: '241', floor: '2', status: 'BOOKED',    rent: 32000, areaSqFt: 130, windowView: 'STREET VIEW', branch: 'Al Dana Centre', photos: [], videoUrl: '', notes: '' },
+      { id: 'adc-244', officeNo: '244', floor: '2', status: 'AVAILABLE', rent: 32000, areaSqFt: 125, windowView: '',            branch: 'Al Dana Centre', photos: [], videoUrl: '', notes: '' },
+      { id: 'adc-747', officeNo: '747', floor: '7', status: 'AVAILABLE', rent: 27000, areaSqFt: 105, windowView: '',            branch: 'Al Dana Centre', photos: [], videoUrl: '', notes: '' },
+      { id: 'adc-751', officeNo: '751', floor: '7', status: 'AVAILABLE', rent: 28000, areaSqFt: 145, windowView: '',            branch: 'Al Dana Centre', photos: [], videoUrl: '', notes: '' },
+      { id: 'adc-752', officeNo: '752', floor: '7', status: 'AVAILABLE', rent: 28500, areaSqFt: 120, windowView: '',            branch: 'Al Dana Centre', photos: [], videoUrl: '', notes: '' }
     ];
 
     const state = {
@@ -1007,7 +1096,8 @@
       view: 'cards',
       shortlist: loadShortlist(),
       activeDetailId: null,
-      detailMedia: 'photo'
+      detailMedia: 'photo',
+      detailPhotoIdx: 0
     };
 
     const directBadgeSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
@@ -1020,6 +1110,15 @@
     const pinSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
     const checkSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
     const plusSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+    const camSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+
+    function getPhotos(u) {
+      if (Array.isArray(u.photos) && u.photos.length) {
+        return u.photos.filter(Boolean);
+      }
+      if (u.photoUrl) return [u.photoUrl];
+      return [];
+    }
 
     function loadShortlist() {
       try {
@@ -1110,6 +1209,33 @@
         '<span class="badge-inclusion">' + maintSvg + 'Maintenance Support</span>' +
         '<span class="badge-inclusion">' + meetingSvg + 'Meeting Room Access</span>' +
         '<span class="badge-inclusion">' + pantrySvg + 'Pantry Access</span>';
+    }
+
+    /* Parse standard YouTube, youtu.be, Shorts, and embed links */
+    function parseYouTube(url) {
+      if (!url) return null;
+      const raw = String(url).trim();
+      const shortMatch = raw.match(/(?:youtube\.com)\/shorts\/([A-Za-z0-9_-]{11})(?:[?&#\/]|$)/i);
+      if (shortMatch) {
+        const id = shortMatch[1];
+        return {
+          id: id,
+          isShort: true,
+          embedUrl: 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&modestbranding=1&playsinline=1',
+          watchUrl: 'https://www.youtube.com/shorts/' + id
+        };
+      }
+      const stdMatch = raw.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|live\/))([A-Za-z0-9_-]{11})(?:[?&#\/]|$)/i);
+      if (stdMatch) {
+        const id = stdMatch[1];
+        return {
+          id: id,
+          isShort: false,
+          embedUrl: 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&modestbranding=1&playsinline=1',
+          watchUrl: 'https://www.youtube.com/watch?v=' + id
+        };
+      }
+      return null;
     }
 
     /* Bespoke Architectural CAD Blueprint SVG (Midnight Obsidian & Champagne Gold) */
@@ -1360,8 +1486,10 @@
         const picked = state.shortlist.indexOf(u.id) !== -1;
         const isBooked = u.status === 'BOOKED';
         const delay = Math.min(idx * 28, 280);
-        const media = u.photoUrl
-          ? '<img src="' + esc(u.photoUrl) + '" alt="Office ' + esc(u.officeNo) + '" onerror="handleCardImgError(this)" />' +
+        const photos = getPhotos(u);
+        const coverPhoto = photos.length ? photos[0] : '';
+        const media = coverPhoto
+          ? '<img src="' + esc(coverPhoto) + '" alt="Office ' + esc(u.officeNo) + '" loading="lazy" onerror="handleCardImgError(this)" />' +
             '<div style="display:none; width:100%; height:100%;">' + blueprintSvg(u) + '</div>'
           : blueprintSvg(u);
 
@@ -1371,12 +1499,13 @@
               '<div class="overlay-left">' +
                 '<span class="badge ' + (isBooked ? 'badge-booked' : 'badge-available') + '">' + u.status + '</span>' +
                 '<span class="badge badge-floor">' + floorOrd(u.floor) + '</span>' +
-                (u.videoUrl ? '<span class="badge badge-video">▶ Video Tour</span>' : '') +
+                (u.videoUrl ? '<button type="button" class="badge badge-video" onclick="event.stopPropagation(); openDetail(\'' + u.id + '\',\'video\')">▶ Video Tour</button>' : '') +
               '</div>' +
               '<button type="button" class="shortlist-btn ' + (picked ? 'active' : '') + '" aria-pressed="' + picked + '" onclick="event.stopPropagation(); toggleShortlist(\'' + u.id + '\')">' +
                 (picked ? checkSvg + 'Shortlisted' : plusSvg + 'Shortlist') +
               '</button>' +
             '</div>' +
+            (photos.length > 1 ? '<div class="card-photo-count">' + camSvg + photos.length + ' Photos</div>' : '') +
           '</div>' +
           '<div class="card-body">' +
             '<div class="card-head-row">' +
@@ -1400,11 +1529,78 @@
       }).join('') + '</div>';
     }
 
+    function renderPhotoGallery(u, photos) {
+      const mediaBox = document.getElementById('detailMediaBox');
+      if (!mediaBox || !photos.length) return;
+      if (state.detailPhotoIdx < 0 || state.detailPhotoIdx >= photos.length) state.detailPhotoIdx = 0;
+      const idx = state.detailPhotoIdx;
+      const currentUrl = photos[idx];
+
+      let htmlOut = '<div class="gallery-stage" id="galleryStage">';
+      htmlOut += '<img id="galleryMainImg" src="' + esc(currentUrl) + '" alt="Office ' + esc(u.officeNo) + ' — Angle ' + (idx + 1) + ' of ' + photos.length + '" />';
+      if (photos.length > 1) {
+        htmlOut += '<button type="button" class="gallery-nav gallery-prev" aria-label="Previous photo" onclick="stepGallery(-1)">&#8249;</button>';
+        htmlOut += '<button type="button" class="gallery-nav gallery-next" aria-label="Next photo" onclick="stepGallery(1)">&#8250;</button>';
+        htmlOut += '<div class="gallery-counter">' + (idx + 1) + ' / ' + photos.length + '</div>';
+      }
+      htmlOut += '</div>';
+
+      if (photos.length > 1) {
+        htmlOut += '<div class="gallery-thumbs" role="tablist" aria-label="Office photo angles">';
+        htmlOut += photos.map(function(p, i) {
+          return '<button type="button" class="gallery-thumb ' + (i === idx ? 'active' : '') + '" aria-label="View photo ' + (i + 1) + '" onclick="selectGalleryPhoto(' + i + ')">' +
+            '<img src="' + esc(p) + '" alt="Angle ' + (i + 1) + '" loading="lazy" />' +
+          '</button>';
+        }).join('');
+        htmlOut += '</div>';
+      }
+
+      mediaBox.innerHTML = htmlOut;
+
+      const mainImg = document.getElementById('galleryMainImg');
+      if (mainImg) {
+        mainImg.addEventListener('error', function() {
+          mediaBox.innerHTML = blueprintSvg(u);
+        });
+      }
+
+      const stage = document.getElementById('galleryStage');
+      if (stage && photos.length > 1) {
+        let touchStartX = null;
+        stage.addEventListener('touchstart', function(e) {
+          if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+        stage.addEventListener('touchend', function(e) {
+          if (touchStartX == null || !e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          touchStartX = null;
+          if (Math.abs(dx) > 40) stepGallery(dx < 0 ? 1 : -1);
+        }, { passive: true });
+      }
+    }
+
+    function selectGalleryPhoto(index) {
+      const u = LISTINGS.find(x => x.id === state.activeDetailId);
+      if (!u) return;
+      const photos = getPhotos(u);
+      if (!photos.length) return;
+      state.detailPhotoIdx = (index + photos.length) % photos.length;
+      renderPhotoGallery(u, photos);
+    }
+
+    function stepGallery(delta) {
+      selectGalleryPhoto(state.detailPhotoIdx + delta);
+    }
+
     function openDetail(id, mediaTab, skipHash) {
       const u = LISTINGS.find(x => x.id === id);
       if (!u) return;
+      const isNewUnit = state.activeDetailId !== id;
       state.activeDetailId = id;
-      state.detailMedia = mediaTab ? mediaTab : (u.photoUrl ? 'photo' : 'plan');
+      if (isNewUnit) state.detailPhotoIdx = 0;
+
+      const photos = getPhotos(u);
+      state.detailMedia = mediaTab ? mediaTab : (photos.length ? 'photo' : (u.videoUrl ? 'video' : 'plan'));
 
       const isBooked = u.status === 'BOOKED';
       const picked = state.shortlist.indexOf(u.id) !== -1;
@@ -1421,7 +1617,7 @@
         '<a href="' + bInfo.mapUrl + '" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>';
 
       const tabs = [];
-      if (u.photoUrl) tabs.push('<button type="button" class="media-tab ' + (state.detailMedia === 'photo' ? 'active' : '') + '" onclick="openDetail(\'' + u.id + '\',\'photo\', true)">Photo</button>');
+      if (photos.length) tabs.push('<button type="button" class="media-tab ' + (state.detailMedia === 'photo' ? 'active' : '') + '" onclick="openDetail(\'' + u.id + '\',\'photo\', true)">' + (photos.length > 1 ? 'Photos (' + photos.length + ')' : 'Photo') + '</button>');
       if (u.videoUrl) tabs.push('<button type="button" class="media-tab ' + (state.detailMedia === 'video' ? 'active' : '') + '" onclick="openDetail(\'' + u.id + '\',\'video\', true)">▶ Video Tour</button>');
       tabs.push('<button type="button" class="media-tab ' + (state.detailMedia === 'plan' ? 'active' : '') + '" onclick="openDetail(\'' + u.id + '\',\'plan\', true)">Architectural Plan</button>');
 
@@ -1442,29 +1638,37 @@
 
       const mediaBox = document.getElementById('detailMediaBox');
       if (state.detailMedia === 'video' && u.videoUrl) {
-        const video = document.createElement('video');
-        video.controls = true;
-        video.playsInline = true;
-        video.preload = 'metadata';
-        if (u.photoUrl) video.poster = u.photoUrl;
-        video.src = u.videoUrl;
-        video.addEventListener('error', function() {
+        const yt = parseYouTube(u.videoUrl);
+        if (yt) {
           mediaBox.innerHTML =
-            blueprintSvg(u) +
+            '<div class="yt-frame-wrap' + (yt.isShort ? ' is-short' : '') + '">' +
+              '<iframe src="' + esc(yt.embedUrl) + '" title="Office ' + esc(u.officeNo) + ' Video Tour" ' +
+              'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+              'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>' +
+            '</div>' +
             '<div class="video-fallback-note">' +
-              '<span>Video walkthrough for Office ' + esc(u.officeNo) + ' is available directly from Thanoof.</span>' +
-              '<a href="' + waUrl(waVideoMsg(u)) + '" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm">Request Video Tour on WhatsApp</a>' +
+              '<span>Office ' + esc(u.officeNo) + ' Walkthrough · Streaming via YouTube</span>' +
+              '<a href="' + esc(yt.watchUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm">Open in YouTube ↗</a>' +
             '</div>';
-        });
-        mediaBox.appendChild(video);
-      } else if (state.detailMedia === 'photo' && u.photoUrl) {
-        const img = document.createElement('img');
-        img.src = u.photoUrl;
-        img.alt = 'Office ' + u.officeNo;
-        img.addEventListener('error', function() {
-          mediaBox.innerHTML = blueprintSvg(u);
-        });
-        mediaBox.appendChild(img);
+        } else {
+          const video = document.createElement('video');
+          video.controls = true;
+          video.playsInline = true;
+          video.preload = 'metadata';
+          if (photos.length) video.poster = photos[0];
+          video.src = u.videoUrl;
+          video.addEventListener('error', function() {
+            mediaBox.innerHTML =
+              blueprintSvg(u) +
+              '<div class="video-fallback-note">' +
+                '<span>Video walkthrough for Office ' + esc(u.officeNo) + ' is available directly from Thanoof.</span>' +
+                '<a href="' + waUrl(waVideoMsg(u)) + '" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm">Request Video Tour on WhatsApp</a>' +
+              '</div>';
+          });
+          mediaBox.appendChild(video);
+        }
+      } else if (state.detailMedia === 'photo' && photos.length) {
+        renderPhotoGallery(u, photos);
       } else {
         mediaBox.innerHTML = blueprintSvg(u);
       }
@@ -1496,6 +1700,8 @@
       state.activeDetailId = null;
       const vid = overlay.querySelector('video');
       if (vid) vid.pause();
+      const mediaBox = document.getElementById('detailMediaBox');
+      if (mediaBox) mediaBox.innerHTML = '';
       if (!skipHash && window.location.hash) {
         try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
       }
@@ -1580,7 +1786,13 @@
 
     document.getElementById('searchInput').addEventListener('input', function(e) { state.search = e.target.value; renderAll(); });
     document.getElementById('sortSelect').addEventListener('change', function(e) { state.sort = e.target.value; renderAll(); });
-    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeDetail(); });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeDetail();
+      if (state.activeDetailId && state.detailMedia === 'photo') {
+        if (e.key === 'ArrowRight') stepGallery(1);
+        if (e.key === 'ArrowLeft') stepGallery(-1);
+      }
+    });
     window.addEventListener('hashchange', checkHashOpen);
 
     function initStickyPerks() {
