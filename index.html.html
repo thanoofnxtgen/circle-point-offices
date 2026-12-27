@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thanoof — Circle Point Business Center L.L.C | Deira, Dubai</title>
+  <meta name="description" content="20 curated commercial office suites across Khansaheb Business Avenue (Main) and Al Dana Centre (Branch), Deira, Dubai — Direct from Owner, 0% Commission. Presented by Thanoof." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       BESPOKE DUBAI EXECUTIVE DESIGN SYSTEM
+       Midnight Obsidian Navy · Brushed Champagne Gold · Architectural Alabaster
+       ========================================================================== */
+    :root {
+      --obsidian: #050D1A;
+      --navy-deep: #09182E;
+      --navy-mid: #102442;
+      --navy-ink: #0B1628;
+
+      --gold: #C6A25B;
+      --gold-light: #E2C68C;
+      --gold-bright: #F1DDA9;
+      --gold-dark: #8F6D2E;
+      --gold-tint: #FBF6EC;
+      --gold-border: #E5D4B0;
+
+      --canvas: #F6F4EF;
+      --canvas-warm: #EFECE5;
+      --surface: #FFFFFF;
+      --surface-subtle: #FAF9F6;
+      --surface-tinted: #F4F1EA;
+
+      --border-hairline: #E6E0D5;
+      --border-strong: #D3C9B8;
+
+      --emerald-primary: #0D6E5C;
+      --emerald-hover: #0A5A4B;
+      --emerald-text: #065F46;
+      --emerald-dot: #10B981;
+      --emerald-bg: #ECFDF5;
+      --emerald-border: #A7F3D0;
+
+      --booked-text: #5C6675;
+      --booked-bg: #ECEAE4;
+      --booked-border: #D8D3C8;
+
+      --text-primary: #0D1829;
+      --text-secondary: #3E4C5E;
+      --text-muted: #6C7787;
+
+      --shadow-xs: 0 1px 2px rgba(5, 13, 26, 0.04);
+      --shadow-sm: 0 4px 14px -4px rgba(5, 13, 26, 0.07), 0 1px 3px rgba(5, 13, 26, 0.04);
+      --shadow-md: 0 16px 38px -18px rgba(5, 13, 26, 0.16), 0 3px 10px -4px rgba(5, 13, 26, 0.06);
+      --shadow-hover: 0 24px 48px -18px rgba(5, 13, 26, 0.24), 0 6px 16px -6px rgba(198, 162, 91, 0.18);
+      --shadow-lg: 0 30px 70px -20px rgba(3, 8, 18, 0.55);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --transition: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(circle at 100% 0%, rgba(198, 162, 91, 0.06) 0%, transparent 38%),
+        linear-gradient(180deg, var(--canvas-warm) 0%, var(--canvas) 320px, var(--canvas) 100%);
+      color: var(--text-primary);
+      line-height: 1.5;
+      overflow-x: clip;
+      min-height: 100vh;
+    }
+    body.has-shortlist { padding-bottom: 92px; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    a { color: inherit; text-decoration: none; }
+    img, svg, video { display: block; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+    @media (min-width: 768px) { .container { padding: 0 32px; } }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+      50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+    }
+
+    /* ==========================================================================
+       EXECUTIVE STICKY HEADER
+       ========================================================================== */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(5, 13, 26, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(198, 162, 91, 0.24);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 70px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 11px;
+      background: linear-gradient(145deg, #102442 0%, #050D1A 100%);
+      border: 1px solid rgba(198, 162, 91, 0.55);
+      box-shadow: inset 0 1px 0 rgba(241, 221, 169, 0.25), 0 6px 16px rgba(0, 0, 0, 0.35);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-copy { min-width: 0; }
+    .brand-name {
+      font-family: var(--font-serif); font-size: 24px; font-weight: 600; letter-spacing: 0.01em;
+      line-height: 1; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px; color: var(--gold-light); font-weight: 500; letter-spacing: 0.04em;
+      margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .header-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+
+    /* ==========================================================================
+       BUTTON SYSTEM (CLEAR HIERARCHY)
+       ========================================================================== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.01em;
+      padding: 9px 15px; min-height: 40px;
+      border-radius: 10px; border: 1px solid transparent;
+      transition: all var(--transition); white-space: nowrap;
+    }
+    .btn-nav {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(226, 198, 140, 0.24);
+      color: #F2EFE9;
+    }
+    .btn-nav:hover {
+      background: rgba(198, 162, 91, 0.16);
+      border-color: rgba(226, 198, 140, 0.55);
+      color: #FFFFFF;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #D5B26E 0%, #B38D45 100%);
+      color: #06101F; font-weight: 700;
+      border: 1px solid rgba(241, 221, 169, 0.55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 20px -6px rgba(198, 162, 91, 0.45);
+    }
+    .btn-gold:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-wa {
+      background: linear-gradient(135deg, #0F7A66 0%, #0A5E4E 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(167, 243, 208, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 6px 16px -4px rgba(10, 94, 78, 0.34);
+    }
+    .btn-wa:hover { background: linear-gradient(135deg, #118973 0%, #0C6B59 100%); transform: translateY(-1px); }
+    .btn-ink-outline {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      color: var(--navy-ink);
+    }
+    .btn-ink-outline:hover {
+      background: var(--navy-ink);
+      border-color: var(--navy-ink);
+      color: #FFFFFF;
+    }
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(226, 198, 140, 0.32);
+      color: #FFFFFF;
+    }
+    .btn-outline-light:hover {
+      background: rgba(198, 162, 91, 0.16);
+      border-color: var(--gold-light);
+    }
+    .btn-muted {
+      background: var(--surface-tinted);
+      border-color: var(--border-strong);
+      color: var(--navy-ink);
+    }
+    .btn-muted:hover {
+      background: var(--gold-tint);
+      border-color: var(--gold);
+      color: var(--gold-dark);
+    }
+    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 12px; border-radius: 9px; }
+
+    @media (max-width: 680px) { .hide-mobile { display: none !important; } .btn-nav { padding: 8px 10px; } }
+
+    /* ==========================================================================
+       ARCHITECTURAL HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 86% 14%, rgba(198, 162, 91, 0.16) 0%, rgba(198, 162, 91, 0) 42%),
+        radial-gradient(circle at 10% 92%, rgba(28, 63, 114, 0.35) 0%, rgba(28, 63, 114, 0) 48%),
+        linear-gradient(140deg, var(--obsidian) 0%, var(--navy-deep) 56%, #0E223E 100%);
+      color: #FFFFFF;
+      padding: 44px 0 104px;
+      overflow: hidden;
+    }
+    /* Subtle bespoke architectural grid & hairline facade geometry */
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(226, 198, 140, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(226, 198, 140, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 100%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(198, 162, 91, 0.45) 50%, transparent 100%);
+      pointer-events: none;
+    }
+    .hero-arch-deco {
+      position: absolute; right: -40px; top: -20px; width: 520px; height: 520px;
+      opacity: 0.13; pointer-events: none;
+    }
+    .hero-grid {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr; gap: 30px; align-items: center;
+    }
+    @media (min-width: 960px) {
+      .hero { padding: 58px 0 118px; }
+      .hero-grid { grid-template-columns: 1.28fr 0.96fr; gap: 48px; }
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(198, 162, 91, 0.1);
+      border: 1px solid rgba(198, 162, 91, 0.34);
+      padding: 6px 13px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--emerald-dot);
+      animation: pulseDot 2.2s infinite;
+    }
+    .hero-title {
+      font-family: var(--font-serif); font-weight: 600;
+      font-size: clamp(38px, 5.4vw, 62px); line-height: 1.02; letter-spacing: -0.01em;
+      margin-bottom: 16px; color: #FFFFFF;
+    }
+    .hero-title em {
+      font-style: italic; font-weight: 500;
+      background: linear-gradient(135deg, #F3E0B2 0%, #C6A25B 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-rule {
+      width: 56px; height: 2px;
+      background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+      margin-bottom: 16px;
+    }
+    .hero-sub {
+      font-size: 15px; color: #CFD8E3; line-height: 1.68; max-width: 590px; margin-bottom: 22px;
+    }
+    .hero-sub strong { color: #FFFFFF; font-weight: 600; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+
+    .hero-maps { display: flex; flex-wrap: wrap; gap: 8px; }
+    .map-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 500; color: #E8E3D9;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(226, 198, 140, 0.24);
+      padding: 6px 12px; border-radius: 999px;
+      transition: all var(--transition);
+    }
+    .map-pill:hover { background: rgba(198, 162, 91, 0.16); border-color: var(--gold-light); color: #FFFFFF; }
+    .map-pill svg { color: var(--gold-light); flex-shrink: 0; }
+
+    /* Architectural Stat Monoliths */
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .kpi-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.025) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(226, 198, 140, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: ""; position: absolute; top: 0; left: 18px; right: 18px; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(226, 198, 140, 0.65), transparent);
+    }
+    .kpi-val {
+      font-family: var(--font-mono); font-size: clamp(22px, 2.7vw, 28px);
+      font-weight: 700; color: #FFFFFF; line-height: 1.12;
+    }
+    .kpi-val.gold { color: var(--gold-light); }
+    .kpi-lbl {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em;
+      color: #B4C0D0; margin-top: 6px; font-weight: 600;
+    }
+
+    /* ==========================================================================
+       FLOATING ARCHITECTURAL CONTROL PANEL
+       ========================================================================== */
+    .controls-wrap { position: relative; z-index: 10; margin-top: -62px; margin-bottom: 16px; }
+    .controls-card {
+      background: var(--surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .branch-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 15px; padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .branch-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+    .branch-tab {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 15px; border-radius: 11px; font-size: 13px; font-weight: 700;
+      background: var(--surface-subtle); color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
+      transition: all var(--transition);
+    }
+    .branch-tab:hover { border-color: var(--gold); color: var(--navy-ink); background: var(--gold-tint); }
+    .branch-tab.active {
+      background: var(--navy-ink);
+      color: #FFFFFF;
+      border-color: var(--navy-ink);
+      box-shadow: 0 6px 18px -6px rgba(5, 13, 26, 0.45);
+    }
+    .branch-count {
+      font-family: var(--font-mono); font-size: 11px; padding: 1px 7px; border-radius: 999px;
+      background: rgba(11, 22, 40, 0.07); color: var(--text-secondary);
+    }
+    .branch-tab.active .branch-count { background: rgba(198, 162, 91, 0.25); color: var(--gold-bright); }
+
+    .branch-map-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600; color: var(--gold-dark);
+      background: var(--gold-tint); border: 1px solid var(--gold-border);
+      padding: 7px 12px; border-radius: 9px; transition: all var(--transition);
+    }
+    .branch-map-link:hover { background: #F5EBD6; border-color: var(--gold); }
+
+    .controls-top { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 768px) { .controls-top { grid-template-columns: 1.65fr 1fr; } }
+    .search-wrap { position: relative; display: flex; align-items: center; }
+    .search-wrap svg { position: absolute; left: 14px; color: var(--gold-dark); pointer-events: none; }
+    .field {
+      width: 100%; height: 44px; padding: 0 14px; border-radius: 10px;
+      border: 1px solid var(--border-hairline); background: var(--surface-subtle);
+      color: var(--text-primary); font-size: 13.5px; transition: all var(--transition);
+    }
+    .search-wrap .field { padding-left: 42px; }
+    .field:focus {
+      outline: none; background: #FFFFFF; border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(198, 162, 91, 0.16);
+    }
+
+    .filter-groups {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+      margin-top: 13px;
+    }
+    .filter-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .filter-label {
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em;
+      color: var(--text-muted); margin-right: 2px;
+    }
+    .chip {
+      flex-shrink: 0; font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+      background: var(--surface-subtle); color: var(--text-secondary); border: 1px solid var(--border-hairline);
+      display: inline-flex; align-items: center; gap: 5px; transition: all var(--transition);
+    }
+    .chip:hover { border-color: var(--gold); color: var(--navy-ink); background: var(--gold-tint); }
+    .chip.active { background: var(--navy-ink); color: #FFFFFF; border-color: var(--navy-ink); }
+    .chip-num { font-family: var(--font-mono); font-size: 10.5px; opacity: 0.78; }
+    .chip.active .chip-num { color: var(--gold-light); opacity: 1; }
+
+    .controls-bottom {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--border-hairline);
+    }
+    .results-meta { font-size: 13px; color: var(--text-secondary); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .results-meta strong { color: var(--navy-ink); font-family: var(--font-mono); }
+    .link-btn { font-size: 12.5px; font-weight: 600; color: var(--gold-dark); text-decoration: underline; text-underline-offset: 2px; }
+    .toggles-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .toggle-pill {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
+      color: var(--navy-ink); background: var(--surface-subtle); border: 1px solid var(--border-hairline);
+      padding: 6px 11px; border-radius: 9px; cursor: pointer;
+    }
+    .toggle-pill input { accent-color: var(--navy-ink); cursor: pointer; }
+    .seg-group { display: inline-flex; background: var(--surface-tinted); border: 1px solid var(--border-hairline); padding: 3px; border-radius: 9px; }
+    .seg-btn { padding: 4px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; color: var(--text-secondary); transition: all var(--transition); }
+    .seg-btn.active { background: var(--navy-ink); color: #FFFFFF; box-shadow: var(--shadow-xs); }
+
+    .accuracy-strip {
+      margin-top: 11px; font-size: 11.5px; color: var(--text-muted);
+      display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       STICKY PERKS RIBBON (ALL 7 PERKS VISIBLE — NO HEADING TEXT)
+       ========================================================================== */
+    .inclusions-sentinel { height: 1px; margin-top: -1px; pointer-events: none; }
+    .inclusions-banner {
+      position: sticky;
+      top: var(--header-h, 71px);
+      z-index: 35;
+      margin-bottom: 22px;
+      transition: background var(--transition), box-shadow var(--transition), padding var(--transition);
+    }
+    .inclusions-banner.is-stuck {
+      background: rgba(246, 244, 239, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--gold-border);
+      box-shadow: 0 12px 26px -16px rgba(5, 13, 26, 0.3);
+      padding: 7px 0;
+    }
+    .inclusions-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FCF9F2 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 11px 14px;
+      box-shadow: var(--shadow-xs);
+      display: flex; align-items: center; justify-content: center;
+      transition: padding var(--transition), border-radius var(--transition), background var(--transition), box-shadow var(--transition);
+    }
+    .inclusions-banner.is-stuck .inclusions-card {
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: none;
+    }
+    .inclusions-list {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 6px 7px; width: 100%;
+    }
+    .inclusions-banner.is-stuck .inclusions-list { gap: 5px 6px; }
+    .badge-direct {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700;
+      background: var(--emerald-bg); color: var(--emerald-text);
+      border: 1px solid var(--emerald-border);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .badge-inclusion {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 600;
+      background: var(--gold-tint); color: var(--navy-ink);
+      border: 1px solid var(--gold-border);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .badge-inclusion svg { color: var(--gold-dark); }
+    .inclusions-banner.is-stuck .badge-direct,
+    .inclusions-banner.is-stuck .badge-inclusion {
+      padding: 4px 8.5px; font-size: 11px;
+    }
+    @media (max-width: 680px) {
+      .inclusions-card { padding: 9px 10px; }
+      .inclusions-banner.is-stuck .inclusions-card { padding: 6px 8px; }
+      .inclusions-list, .inclusions-banner.is-stuck .inclusions-list { gap: 4px 5px; }
+      .badge-direct, .badge-inclusion,
+      .inclusions-banner.is-stuck .badge-direct,
+      .inclusions-banner.is-stuck .badge-inclusion {
+        padding: 3.5px 7px; font-size: 10px; gap: 4px;
+      }
+    }
+
+    /* ==========================================================================
+       CURATED SUITE CARDS
+       ========================================================================== */
+    .listings-section { padding-bottom: 64px; }
+    .cards-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+    @media (min-width: 660px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1060px) { .cards-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .office-card {
+      background: var(--surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      animation: fadeUp 380ms var(--ease) backwards;
+    }
+    .office-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--gold);
+    }
+    .office-card.is-booked { background: #FBFBF9; border-color: var(--booked-border); }
+    .office-card.is-booked .card-media { filter: saturate(0.75); }
+    .office-card.is-shortlisted {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(198, 162, 91, 0.25), var(--shadow-md);
+    }
+
+    .card-media { position: relative; aspect-ratio: 16 / 10; background: var(--obsidian); overflow: hidden; cursor: pointer; }
+    .card-media img, .card-media svg { width: 100%; height: 100%; object-fit: cover; transition: transform 420ms var(--ease); }
+    .office-card:hover .card-media img { transform: scale(1.04); }
+    .card-overlay {
+      position: absolute; top: 11px; left: 11px; right: 11px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; pointer-events: none;
+    }
+    .overlay-left { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    .shortlist-btn {
+      pointer-events: auto;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: rgba(5, 13, 26, 0.8); color: #F2EFE9;
+      border: 1px solid rgba(226, 198, 140, 0.36);
+      backdrop-filter: blur(8px);
+      transition: all var(--transition);
+    }
+    .shortlist-btn:hover { background: var(--gold); color: var(--obsidian); border-color: var(--gold-bright); }
+    .shortlist-btn.active { background: var(--gold); color: var(--obsidian); border-color: var(--gold-bright); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px;
+      border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .badge-available { background: rgba(236, 253, 245, 0.96); color: var(--emerald-text); border: 1px solid var(--emerald-border); }
+    .badge-available::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--emerald-dot); }
+    .badge-booked { background: rgba(236, 234, 228, 0.95); color: var(--booked-text); border: 1px solid var(--booked-border); }
+    .badge-floor { background: rgba(5, 13, 26, 0.82); color: var(--gold-bright); border: 1px solid rgba(226, 198, 140, 0.34); }
+    .badge-video { background: linear-gradient(135deg, #D5B26E 0%, #B38D45 100%); color: #06101F; border: 1px solid rgba(241, 221, 169, 0.7); }
+    .badge-view { background: var(--gold-tint); color: var(--gold-dark); border: 1px solid var(--gold-border); border-radius: 7px; font-size: 10px; }
+    .badge-view-none { background: var(--surface-subtle); color: var(--text-muted); border: 1px solid var(--border-hairline); border-radius: 7px; font-size: 10px; font-weight: 600; text-transform: none; }
+
+    .card-body { padding: 18px 20px 16px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+    .card-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .office-title {
+      font-family: var(--font-serif); font-size: 28px; font-weight: 600; line-height: 1.02;
+      color: var(--navy-ink); cursor: pointer; transition: color var(--transition);
+    }
+    .office-title:hover { color: var(--gold-dark); }
+    .office-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; font-weight: 500; }
+    .card-perk-pill {
+      flex-shrink: 0; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 4px 8px; border-radius: 999px;
+      background: var(--gold-tint); color: var(--gold-dark); border: 1px solid var(--gold-border);
+      white-space: nowrap;
+    }
+
+    /* Editorial Architectural Pricing Strip */
+    .price-box {
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--gold);
+    }
+    .price-main { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .price-val { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--navy-ink); letter-spacing: -0.02em; }
+    .price-cycle { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+    .price-sub {
+      margin-top: 4px; font-size: 11.5px; color: var(--text-secondary);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+
+    /* Minimal Hairline Spec Row */
+    .specs-2 {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 12px; gap: 10px;
+    }
+    .spec-box { display: flex; flex-direction: column; }
+    .spec-box + .spec-box { border-left: 1px solid var(--border-hairline); padding-left: 12px; }
+    .spec-lbl { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+    .spec-val { font-size: 13px; font-weight: 700; color: var(--navy-ink); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .card-footer {
+      padding: 13px 20px 16px;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--surface-subtle);
+      display: flex; align-items: center; gap: 9px; margin-top: auto;
+    }
+
+    /* ==========================================================================
+       EXECUTIVE TABLE VIEW
+       ========================================================================== */
+    .table-wrap {
+      background: var(--surface); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg); overflow-x: auto; box-shadow: var(--shadow-sm);
+    }
+    .data-table { width: 100%; border-collapse: collapse; min-width: 900px; font-size: 13px; }
+    .data-table th {
+      text-align: left; padding: 14px; font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      background: var(--navy-ink); color: var(--gold-light); white-space: nowrap;
+    }
+    .data-table td { padding: 13px 14px; border-bottom: 1px solid var(--border-hairline); vertical-align: middle; }
+    .data-table tbody tr:hover { background: var(--gold-tint); }
+    .data-table tbody tr.row-booked { background: #FAF9F6; color: var(--booked-text); }
+    .data-table tbody tr.row-shortlisted { background: #FBF4E4; }
+    .tbl-shortlist-chk { width: 17px; height: 17px; accent-color: var(--navy-ink); cursor: pointer; }
+
+    .empty-state {
+      background: var(--surface); border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg); padding: 52px 24px; text-align: center; color: var(--text-secondary);
+    }
+    .empty-state h3 { font-family: var(--font-serif); font-size: 30px; font-weight: 600; color: var(--navy-ink); margin-bottom: 6px; }
+
+    /* ==========================================================================
+       FLOATING SHORTLIST CONCIERGE BAR
+       ========================================================================== */
+    .shortlist-bar {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(130%);
+      width: calc(100% - 28px); max-width: 860px; z-index: 45;
+      background: rgba(5, 13, 26, 0.96);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      color: #FFFFFF; border: 1px solid rgba(198, 162, 91, 0.45);
+      border-radius: 16px; padding: 13px 18px;
+      box-shadow: var(--shadow-lg);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      opacity: 0; visibility: hidden;
+      transition: transform 280ms var(--ease), opacity 220ms ease, visibility 220ms ease;
+    }
+    .shortlist-bar.open { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; }
+    .shortlist-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .shortlist-title { font-size: 13.5px; font-weight: 700; color: var(--gold-bright); }
+    .shortlist-units { font-size: 12px; color: #D7DFE9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 450px; }
+    .shortlist-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      background: var(--obsidian); color: #B4C0D0;
+      border-top: 1px solid rgba(198, 162, 91, 0.28);
+      padding: 40px 0 44px; font-size: 13px;
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: flex-start; }
+    .footer-title { font-family: var(--font-serif); font-size: 26px; font-weight: 600; color: #FFFFFF; margin-bottom: 4px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 12px; }
+    .footer-links a { color: var(--gold-light); text-decoration: underline; text-underline-offset: 3px; }
+    .footer-note {
+      margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(226, 198, 140, 0.14);
+      font-size: 11.5px; color: #8B97A8; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+
+    /* ==========================================================================
+       EXECUTIVE DETAIL MODAL
+       ========================================================================== */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(5, 13, 26, 0.78);
+      backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+      z-index: 60; opacity: 0; visibility: hidden;
+      transition: opacity 220ms ease, visibility 220ms ease;
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .overlay.open { opacity: 1; visibility: visible; }
+    .modal-dialog {
+      background: var(--surface); width: 100%; max-width: 840px; max-height: 92vh;
+      border-radius: var(--radius-xl); overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: var(--shadow-lg); border: 1px solid rgba(198, 162, 91, 0.35);
+    }
+    .modal-header {
+      padding: 20px 24px;
+      background: linear-gradient(135deg, var(--obsidian) 0%, var(--navy-deep) 100%);
+      border-bottom: 1px solid rgba(198, 162, 91, 0.28);
+      color: #FFFFFF; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    }
+    .modal-title { font-family: var(--font-serif); font-size: 32px; font-weight: 600; line-height: 1.05; color: #FFFFFF; }
+    .modal-sub { font-size: 12.5px; color: #CFD8E3; margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .modal-sub a { color: var(--gold-light); text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
+    .modal-close {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(226, 198, 140, 0.25);
+      color: #F2EFE9; font-size: 20px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: all var(--transition);
+    }
+    .modal-close:hover { background: var(--gold); color: var(--obsidian); border-color: var(--gold); }
+    .modal-body { padding: 22px 24px; overflow-y: auto; flex: 1; }
+    .modal-footer {
+      padding: 14px 24px; border-top: 1px solid var(--border-hairline);
+      background: var(--surface-subtle); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .modal-footer-left, .modal-footer-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .media-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .media-tab {
+      padding: 7px 13px; border-radius: 9px; font-size: 12px; font-weight: 700;
+      background: var(--surface-subtle); border: 1px solid var(--border-hairline); color: var(--navy-ink);
+      transition: all var(--transition);
+    }
+    .media-tab:hover { border-color: var(--gold); }
+    .media-tab.active { background: var(--navy-ink); color: var(--gold-bright); border-color: var(--navy-ink); }
+    .detail-bp-wrap {
+      border-radius: var(--radius-md); overflow: hidden;
+      border: 1px solid var(--border-strong); background: var(--obsidian); margin-bottom: 18px;
+    }
+    .detail-bp-wrap svg, .detail-bp-wrap img, .detail-bp-wrap video { width: 100%; max-height: 370px; object-fit: cover; }
+    .video-fallback-note {
+      padding: 14px 18px; background: var(--navy-deep); color: #EFECE5; font-size: 12.5px;
+      border-top: 1px solid rgba(198, 162, 91, 0.25);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 600px) { .detail-grid { grid-template-columns: repeat(3, 1fr); } }
+    .detail-cell {
+      background: var(--surface-subtle); border: 1px solid var(--border-hairline);
+      border-radius: 11px; padding: 11px 14px;
+    }
+    .detail-cell-wide { grid-column: 1 / -1; background: var(--gold-tint); border-color: var(--gold-border); }
+    .detail-lbl { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+    .detail-val { font-size: 14.5px; font-weight: 700; color: var(--navy-ink); margin-top: 3px; }
+    .detail-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+
+    /* ==========================================================================
+       EXECUTIVE PRINT BROCHURE
+       ========================================================================== */
+    .print-only { display: none; }
+    @media print {
+      body { background: #FFFFFF !important; color: #0B1628 !important; font-size: 9.5pt; padding-bottom: 0 !important; }
+      .site-header, .hero, .controls-wrap, .inclusions-sentinel, .inclusions-banner, .listings-section, .site-footer, .overlay, .shortlist-bar { display: none !important; }
+      .print-only { display: block !important; padding: 8px 0; }
+      .print-masthead {
+        background: #050D1A !important; color: #FFFFFF !important;
+        border-bottom: 3px solid #C6A25B !important;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        padding: 18px 22px; border-radius: 8px; margin-bottom: 14px;
+        display: flex; justify-content: space-between; align-items: flex-start;
+      }
+      .print-title { font-family: var(--font-serif); font-size: 21pt; color: #FFFFFF; line-height: 1.05; }
+      .print-meta { font-size: 9pt; color: #E2C68C; text-align: right; }
+      .print-table { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin-bottom: 12px; }
+      .print-table th, .print-table td { border: 1px solid #D3C9B8; padding: 6px 8px; text-align: left; }
+      .print-table th { background: #FBF6EC !important; color: #0B1628 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-weight: 700; }
+      .print-foot { font-size: 8pt; color: #475569; border-top: 1px solid #D3C9B8; padding-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- EXECUTIVE STICKY HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Thanoof Commercial Real Estate Home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="8.2" stroke="#E2C68C" stroke-width="1.6" />
+            <path d="M12 3.8V12H20.2" stroke="#F1DDA9" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="12" cy="12" r="2.2" fill="#E2C68C" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-name">Thanoof</div>
+          <div class="brand-sub">Circle Point Business Center L.L.C · Dubai</div>
+        </div>
+      </a>
+      <nav class="header-actions" aria-label="Primary actions">
+        <a href="tel:+971506074431" class="btn btn-nav" aria-label="Call +971 50 607 4431">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span class="hide-mobile">+971 50 607 4431</span>
+        </a>
+        <a href="https://wa.me/971506074431?text=Hello%20Thanoof%2C%20I%27m%20interested%20in%20available%20office%20spaces%20at%20Circle%20Point%20Business%20Center." target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm">WhatsApp</a>
+        <button type="button" class="btn btn-nav" onclick="window.print()">Print PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ARCHITECTURAL HERO -->
+    <section class="hero">
+      <svg class="hero-arch-deco" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+        <circle cx="250" cy="250" r="220" stroke="#E2C68C" stroke-width="0.9" stroke-dasharray="4 6" />
+        <circle cx="250" cy="250" r="160" stroke="#E2C68C" stroke-width="0.8" />
+        <rect x="130" y="130" width="240" height="240" stroke="#E2C68C" stroke-width="0.7" transform="rotate(45 250 250)" />
+        <line x1="250" y1="0" x2="250" y2="500" stroke="#E2C68C" stroke-width="0.6" />
+        <line x1="0" y1="250" x2="500" y2="250" stroke="#E2C68C" stroke-width="0.6" />
+      </svg>
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-eyebrow">
+              <span class="live-dot" aria-hidden="true"></span>
+              Direct Portfolio · Deira Commercial District
+            </div>
+            <h1 class="hero-title">Executive Office Suites in <em>Deira, Dubai</em></h1>
+            <div class="hero-rule" aria-hidden="true"></div>
+            <p class="hero-sub">
+              20 curated commercial suites across <strong>Khansaheb Business Avenue (Main)</strong> &amp; <strong>Al Dana Centre (Branch)</strong> — presented directly by <strong>Thanoof</strong>. Zero commission, direct from owner, with all utilities and business-center amenities included.
+            </p>
+            <div class="hero-ctas">
+              <a href="#listings" class="btn btn-gold">Explore All 20 Suites</a>
+              <a href="https://wa.me/971506074431?text=Hello%20Thanoof%2C%20I%27m%20interested%20in%20available%20office%20spaces%20at%20Circle%20Point%20Business%20Center." target="_blank" rel="noopener noreferrer" class="btn btn-wa">Inquire on WhatsApp</a>
+              <a href="tel:+971506074431" class="btn btn-outline-light">Call +971 50 607 4431</a>
+            </div>
+            <div class="hero-maps" aria-label="Building locations on Google Maps">
+              <a href="https://www.google.com/maps/search/?api=1&query=Khansaheb+Business+Avenue+Al+Garhoud+Road+Deira+Dubai" target="_blank" rel="noopener noreferrer" class="map-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Khansaheb Ave · Open in Maps
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Al+Dana+Centre+Al+Maktoum+Road+Deira+Dubai" target="_blank" rel="noopener noreferrer" class="map-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Al Dana Centre · Open in Maps
+              </a>
+            </div>
+          </div>
+
+          <!-- ARCHITECTURAL KPI MONOLITHS -->
+          <div class="kpi-grid" aria-label="Portfolio summary statistics">
+            <div class="kpi-card"><div class="kpi-val" id="kpiTotal">20</div><div class="kpi-lbl">Total Suites</div></div>
+            <div class="kpi-card"><div class="kpi-val gold" id="kpiAvail">18</div><div class="kpi-lbl">Available Now</div></div>
+            <div class="kpi-card"><div class="kpi-val" id="kpiBooked">2</div><div class="kpi-lbl">Booked</div></div>
+            <div class="kpi-card"><div class="kpi-val gold" id="kpiMinRent">AED 26,000</div><div class="kpi-lbl" id="kpiMinLbl">Starting Rent / yr</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLOATING CONTROL PANEL -->
+    <section class="controls-wrap" id="listings">
+      <div class="container">
+        <div class="controls-card">
+          <div class="branch-bar">
+            <div class="branch-tabs" id="branchTabs" role="tablist" aria-label="Filter by building branch"></div>
+            <div id="branchMapAction"></div>
+          </div>
+
+          <div class="controls-top">
+            <div class="search-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="searchInput" type="search" class="field" placeholder="Search office no., branch, floor, view, status..." aria-label="Search office spaces" />
+            </div>
+            <select id="sortSelect" class="field" aria-label="Sort offices">
+              <option value="office_asc">Sort: Office No. (Asc)</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="area_desc">Area: Largest First</option>
+              <option value="area_asc">Area: Smallest First</option>
+              <option value="psf_asc">Best Value: AED / sq.ft</option>
+            </select>
+          </div>
+
+          <div class="filter-groups" id="filterGroups" aria-label="Combinable office filters"></div>
+
+          <div class="controls-bottom">
+            <div class="results-meta">
+              <span>Showing <strong id="resShown">20</strong> of <strong id="resTotal">20</strong> suites</span>
+              <button type="button" class="link-btn" id="resetBtn" onclick="resetFilters()" style="display:none;">Reset filters</button>
+            </div>
+            <div class="toggles-row">
+              <label class="toggle-pill"><input type="checkbox" id="hideBookedChk" onchange="toggleHideBooked()" /> Hide Booked</label>
+              <div class="seg-group" role="group" aria-label="Area unit">
+                <button type="button" class="seg-btn active" id="btnSqft" onclick="setUnit('sqft')">sq.ft</button>
+                <button type="button" class="seg-btn" id="btnSqm" onclick="setUnit('sqm')">sq.m</button>
+              </div>
+              <div class="seg-group" role="group" aria-label="View mode">
+                <button type="button" class="seg-btn active" id="btnCards" onclick="setView('cards')">Cards</button>
+                <button type="button" class="seg-btn" id="btnTable" onclick="setView('table')">Table</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="accuracy-strip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; color:var(--gold-dark);"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span>Verified Direct Availability · Updated Dec 2026 · Khansaheb Business Avenue (11 suites) &amp; Al Dana Centre (9 suites). Shortlist multiple suites to send one WhatsApp inquiry.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STICKY PERKS RIBBON (ALL 7 PERKS VISIBLE) -->
+    <div id="inclusionsSentinel" class="inclusions-sentinel" aria-hidden="true"></div>
+    <section class="inclusions-banner" id="inclusionsBanner" aria-label="Standard office inclusions">
+      <div class="container">
+        <div class="inclusions-card">
+          <div class="inclusions-list" id="globalInclusions"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTINGS CONTAINER -->
+    <section class="listings-section">
+      <div class="container" id="listingsContainer"></div>
+    </section>
+  </main>
+
+  <!-- FLOATING SHORTLIST CONCIERGE BAR -->
+  <aside class="shortlist-bar" id="shortlistBar" aria-live="polite" aria-label="Shortlisted offices">
+    <div class="shortlist-info">
+      <div class="shortlist-title" id="shortlistCount">0 Offices Shortlisted</div>
+      <div class="shortlist-units" id="shortlistNames"></div>
+    </div>
+    <div class="shortlist-actions">
+      <button type="button" class="btn btn-outline-light btn-sm" onclick="clearShortlist()">Clear</button>
+      <a href="#" id="shortlistWaBtn" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm">Inquire Selected on WhatsApp</a>
+    </div>
+  </aside>
+
+  <!-- EXECUTIVE FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-title">Circle Point Business Center L.L.C</div>
+          <div>Khansaheb Business Avenue, Al Garhoud Road &amp; Al Dana Centre, Al Maktoum Road, Deira, Dubai</div>
+          <div class="footer-links">
+            <a href="https://www.google.com/maps/search/?api=1&query=Khansaheb+Business+Avenue+Al+Garhoud+Road+Deira+Dubai" target="_blank" rel="noopener noreferrer">Khansaheb Business Avenue Map ↗</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Al+Dana+Centre+Al+Maktoum+Road+Deira+Dubai" target="_blank" rel="noopener noreferrer">Al Dana Centre Map ↗</a>
+          </div>
+        </div>
+        <div>
+          <div style="color:#FFFFFF; font-weight:700; margin-bottom:2px;">Thanoof · Commercial Real Estate Consultant · Dubai</div>
+          <div>Phone / WhatsApp: <a href="tel:+971506074431" style="color:var(--gold-light); text-decoration:underline; text-underline-offset:3px;">+971 50 607 4431</a></div>
+          <div style="font-size:12px; color:#8B97A8; margin-top:5px;">Direct from owner · Payment plans &amp; licensing details available on inquiry</div>
+        </div>
+      </div>
+      <div class="footer-note">
+        <span>Verified Direct Availability · Updated Dec 2026 · 20 total suites (18 Available, 2 Booked) across Deira, Dubai.</span>
+        <a href="https://wa.me/971506074431?text=Hello%20Thanoof%2C%20I%27m%20interested%20in%20available%20office%20spaces%20at%20Circle%20Point%20Business%20Center." target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa">WhatsApp Now</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRINT BROCHURE -->
+  <section class="print-only" id="printBrochure" aria-hidden="true"></section>
+
+  <!-- EXECUTIVE DETAIL MODAL -->
+  <div id="detailOverlay" class="overlay" onclick="if(event.target.id==='detailOverlay') closeDetail()" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div id="detailBadges" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:9px;"></div>
+          <h2 class="modal-title" id="detailTitle">Office Details</h2>
+          <div class="modal-sub" id="detailSub"></div>
+        </div>
+        <button type="button" class="modal-close" aria-label="Close modal" onclick="closeDetail()">&times;</button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+      <div class="modal-footer" id="detailFooter"></div>
+    </div>
+  </div>
+
+  <script>
+    const PHONE_DISPLAY = '+971 50 607 4431';
+    const WA_NUMBER = '971506074431';
+
+    const BRANCH_INFO = {
+      'Khansaheb Business Avenue': {
+        shortName: 'Khansaheb Ave',
+        subtitle: 'Main Office · Al Garhoud Road, Deira',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Khansaheb+Business+Avenue+Al+Garhoud+Road+Deira+Dubai'
+      },
+      'Al Dana Centre': {
+        shortName: 'Al Dana Centre',
+        subtitle: 'Branch · Al Maktoum Road, Deira',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Al+Dana+Centre+Al+Maktoum+Road+Deira+Dubai'
+      }
+    };
+
+    const LISTINGS = [
+      // Khansaheb Business Avenue (Main Office) — 11 offices
+      { id: 'kba-104', officeNo: '104', floor: '1', status: 'AVAILABLE', rent: 32000, areaSqFt: 150, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photoUrl: 'image_1c71eb.png', videoUrl: 'video_1.mp4', notes: 'Furnished office with window view. Includes photo & video tour.' },
+      { id: 'kba-107', officeNo: '107', floor: '1', status: 'AVAILABLE', rent: 36000, areaSqFt: 160, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photoUrl: '', videoUrl: '', notes: '' },
+      { id: 'kba-108', officeNo: '108', floor: '1', status: 'AVAILABLE', rent: 34000, areaSqFt: 160, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photoUrl: '', videoUrl: '', notes: '' },
+      { id: 'kba-113', officeNo: '113', floor: '1', status: 'AVAILABLE', rent: 36000, areaSqFt: 180, windowView: '',          branch: 'Khansaheb Business Avenue', photoUrl: '', videoUrl: '', notes: '' },
+      { id: 'kba-115', officeNo: '115', floor: '1', status: 'AVAILABLE', rent: 36000, areaSqFt: 170, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photoUrl: '', videoUrl: '', notes: '' },
+      { id: 'kba-202', officeNo: '202', floor: '2', status: 'AVAILABLE', rent: 34000, areaSqFt: 150, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photoUrl: '', videoUrl: '', notes: '' },
+      { id: 'kba-204', officeNo: '204', floor: '2', status: 'AVAILABLE', rent: 34000, areaSqFt: 150, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photoUrl: '', videoUrl: '', notes: '' },
+      { id: 'kba-207', officeNo: '207', floor: '2', status: 'AVAILABLE', rent: 34000, areaSqFt: 150, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photoUrl: '', videoUrl: '', notes: '' },
+      { id: 'kba-218-219', officeNo: '218-219', floor: '2', status: 'AVAILABLE', rent: 63000, areaSqFt: 300, windowView: 'SIDE VIEW', branch: 'Khansaheb Business Avenue', photoUrl: '', videoUrl: '', notes: '' },
+      { id: 'kba-422', officeNo: '422', floor: '4', status: 'AVAILABLE', rent: 26000, areaSqFt: 120, windowView: '',          branch: 'Khansaheb Business Avenue', photoUrl: '', videoUrl: '', notes: '' },
+      { id: 'kba-423', officeNo: '423', floor: '4', status: 'AVAILABLE', rent: 26000, areaSqFt: 120, windowView: '',          branch: 'Khansaheb Business Avenue', photoUrl: '', videoUrl: '', notes: '' },
+      // Al Dana Centre (Branch) — 9 offices
+      { id: 'adc-204', officeNo: '204', floor: '2', status: 'AVAILABLE', rent: 37000, areaSqFt: 165, windowView: 'STREET VIEW', branch: 'Al Dana Centre', photoUrl: '', videoUrl: '', notes: '' },
+      { id: 'adc-212', officeNo: '212', floor: '2', status: 'AVAILABLE', rent: 36000, areaSqFt: 155, windowView: 'SIDE VIEW',   branch: 'Al Dana Centre', photoUrl: '', videoUrl: '', notes: '' },
+      { id: 'adc-214', officeNo: '214', floor: '2', status: 'AVAILABLE', rent: 74000, areaSqFt: 365, windowView: 'SIDE VIEW',   branch: 'Al Dana Centre', photoUrl: '', videoUrl: '', notes: '' },
+      { id: 'adc-227', officeNo: '227', floor: '2', status: 'BOOKED',    rent: 33000, areaSqFt: 135, windowView: '',            branch: 'Al Dana Centre', photoUrl: '', videoUrl: '', notes: '' },
+      { id: 'adc-241', officeNo: '241', floor: '2', status: 'BOOKED',    rent: 32000, areaSqFt: 130, windowView: 'STREET VIEW', branch: 'Al Dana Centre', photoUrl: '', videoUrl: '', notes: '' },
+      { id: 'adc-244', officeNo: '244', floor: '2', status: 'AVAILABLE', rent: 32000, areaSqFt: 125, windowView: '',            branch: 'Al Dana Centre', photoUrl: '', videoUrl: '', notes: '' },
+      { id: 'adc-747', officeNo: '747', floor: '7', status: 'AVAILABLE', rent: 27000, areaSqFt: 105, windowView: '',            branch: 'Al Dana Centre', photoUrl: '', videoUrl: '', notes: '' },
+      { id: 'adc-751', officeNo: '751', floor: '7', status: 'AVAILABLE', rent: 28000, areaSqFt: 145, windowView: '',            branch: 'Al Dana Centre', photoUrl: '', videoUrl: '', notes: '' },
+      { id: 'adc-752', officeNo: '752', floor: '7', status: 'AVAILABLE', rent: 28500, areaSqFt: 120, windowView: '',            branch: 'Al Dana Centre', photoUrl: '', videoUrl: '', notes: '' }
+    ];
+
+    const state = {
+      search: '',
+      branch: 'all',
+      status: 'all',
+      floor: 'all',
+      viewFilter: 'all',
+      hideBooked: false,
+      sort: 'office_asc',
+      unit: 'sqft',
+      view: 'cards',
+      shortlist: loadShortlist(),
+      activeDetailId: null,
+      detailMedia: 'photo'
+    };
+
+    const directBadgeSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+    const dewaSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
+    const wifiSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>';
+    const cleanSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/></svg>';
+    const maintSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>';
+    const meetingSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+    const pantrySvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>';
+    const pinSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+    const checkSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+    const plusSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+
+    function loadShortlist() {
+      try {
+        const raw = localStorage.getItem('cpbc_shortlist_v1');
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed.filter(id => LISTINGS.some(u => u.id === id)) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveShortlist() {
+      try { localStorage.setItem('cpbc_shortlist_v1', JSON.stringify(state.shortlist)); } catch (e) {}
+    }
+
+    function esc(v) {
+      return String(v == null ? '' : v)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function fmtNum(n) { return Math.round(Number(n) || 0).toLocaleString('en-US'); }
+
+    function fmtRent(r) {
+      return {
+        text: 'AED ' + fmtNum(r),
+        suffix: '/ yr'
+      };
+    }
+
+    function fmtPsf(u) {
+      if (state.unit === 'sqm') {
+        const sqm = u.areaSqFt * 0.092903;
+        return 'AED ' + fmtNum(u.rent / sqm) + ' / sq.m';
+      }
+      return 'AED ' + fmtNum(u.rent / u.areaSqFt) + ' / sq.ft';
+    }
+
+    function fmtArea(s) {
+      return state.unit === 'sqm' ? ((s * 0.092903).toFixed(1) + ' sq.m') : (fmtNum(s) + ' sq.ft');
+    }
+
+    function floorOrd(f) {
+      if (f === '1') return '1st Floor';
+      if (f === '2') return '2nd Floor';
+      if (f === '3') return '3rd Floor';
+      return f + 'th Floor';
+    }
+
+    function waMsg(u) {
+      if (u.status === 'BOOKED') {
+        return 'Hello Thanoof, I saw that Office ' + u.officeNo + ' at ' + u.branch +
+          ' (' + u.areaSqFt + ' sq.ft, ' + floorOrd(u.floor) + ', AED ' + fmtNum(u.rent) + '/yr) is currently booked. ' +
+          'Could you please share similar available offices in this size and budget?';
+      }
+      return 'Hello Thanoof, I am interested in Office ' + u.officeNo + ' at ' + u.branch +
+        ' (' + u.areaSqFt + ' sq.ft, ' + floorOrd(u.floor) +
+        ', View: ' + (u.windowView || 'Not specified') +
+        ', AED ' + fmtNum(u.rent) + '/yr). Please share viewing availability.';
+    }
+
+    function waVideoMsg(u) {
+      return 'Hello Thanoof, could you please share the video walkthrough for Office ' + u.officeNo + ' at ' + u.branch + ' (' + u.areaSqFt + ' sq.ft, AED ' + fmtNum(u.rent) + '/yr)?';
+    }
+
+    function waShortlistMsg() {
+      const units = state.shortlist.map(id => LISTINGS.find(u => u.id === id)).filter(Boolean);
+      const lines = units.map(function(u, idx) {
+        return (idx + 1) + '. Office ' + u.officeNo + ' (' + BRANCH_INFO[u.branch].shortName + ', ' + floorOrd(u.floor) + ', ' + u.areaSqFt + ' sq.ft, AED ' + fmtNum(u.rent) + '/yr' + (u.status === 'BOOKED' ? ' - Booked, open to similar' : '') + ')';
+      });
+      return 'Hello Thanoof, I shortlisted the following office(s) at Circle Point Business Center:\n' + lines.join('\n') + '\nPlease share viewing availability and details.';
+    }
+
+    function waUrl(msg) {
+      return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+    }
+
+    function renderGlobalInclusions() {
+      document.getElementById('globalInclusions').innerHTML =
+        '<span class="badge-direct">' + directBadgeSvg + '0% Commission · Direct from Owner</span>' +
+        '<span class="badge-inclusion">' + dewaSvg + 'DEWA Free</span>' +
+        '<span class="badge-inclusion">' + wifiSvg + 'High-Speed Internet Free</span>' +
+        '<span class="badge-inclusion">' + cleanSvg + 'Common Area Cleaning</span>' +
+        '<span class="badge-inclusion">' + maintSvg + 'Maintenance Support</span>' +
+        '<span class="badge-inclusion">' + meetingSvg + 'Meeting Room Access</span>' +
+        '<span class="badge-inclusion">' + pantrySvg + 'Pantry Access</span>';
+    }
+
+    /* Bespoke Architectural CAD Blueprint SVG (Midnight Obsidian & Champagne Gold) */
+    function blueprintSvg(u) {
+      const ratio = Math.max(0, Math.min(1, (u.areaSqFt - 105) / (365 - 105)));
+      const w = Math.round(182 + ratio * 150);
+      const h = Math.round(118 + ratio * 34);
+      const x = Math.round((440 - w) / 2);
+      const y = Math.round((275 - h) / 2);
+      const isBooked = u.status === 'BOOKED';
+      const wall = isBooked ? '#8E99A8' : '#F3EFE6';
+      const gold = isBooked ? '#9AA3AF' : '#D9B874';
+      const deskStroke = isBooked ? 'rgba(148,163,184,0.45)' : 'rgba(226,198,140,0.68)';
+      const deskFill = isBooked ? 'rgba(148,163,184,0.09)' : 'rgba(198,162,91,0.11)';
+      const patId = 'grid-' + esc(u.id);
+
+      let win = '';
+      if (u.windowView === 'STREET VIEW') {
+        win = '<rect x="' + (x + 24) + '" y="' + (y - 4) + '" width="' + (w - 48) + '" height="8" rx="1.5" fill="' + gold + '"/>' +
+              '<text x="' + (x + w / 2) + '" y="' + (y - 14) + '" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" letter-spacing="1.4" fill="' + gold + '">STREET VIEW GLAZING</text>';
+      } else if (u.windowView === 'SIDE VIEW') {
+        win = '<rect x="' + (x + w - 4) + '" y="' + (y + 20) + '" width="8" height="' + (h - 40) + '" rx="1.5" fill="' + gold + '"/>' +
+              '<text x="' + (x + w + 18) + '" y="' + (y + h / 2 + 3) + '" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="' + gold + '" transform="rotate(90 ' + (x + w + 18) + ' ' + (y + h / 2) + ')">SIDE VIEW</text>';
+      } else {
+        win = '<text x="' + (x + w / 2) + '" y="' + (y - 13) + '" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" letter-spacing="1.2" fill="rgba(226,198,140,0.42)">INTERIOR SUITE PLAN</text>';
+      }
+
+      /* Door swing arc at bottom-left */
+      const doorX = x + 16;
+      const doorY = y + h;
+      const doorArc =
+        '<line x1="' + doorX + '" y1="' + doorY + '" x2="' + (doorX + 24) + '" y2="' + doorY + '" stroke="#071224" stroke-width="4"/>' +
+        '<line x1="' + doorX + '" y1="' + doorY + '" x2="' + doorX + '" y2="' + (doorY - 22) + '" stroke="' + gold + '" stroke-width="1.3"/>' +
+        '<path d="M ' + doorX + ' ' + (doorY - 22) + ' A 22 22 0 0 1 ' + (doorX + 22) + ' ' + doorY + '" fill="none" stroke="rgba(226,198,140,0.42)" stroke-width="1" stroke-dasharray="2.5 2.5"/>';
+
+      const desks = u.areaSqFt >= 280
+        ? '<rect x="' + (x + 22) + '" y="' + (y + 22) + '" width="64" height="24" rx="2" fill="' + deskFill + '" stroke="' + deskStroke + '" stroke-width="1.1"/>' +
+          '<rect x="' + (x + w - 86) + '" y="' + (y + 22) + '" width="64" height="24" rx="2" fill="' + deskFill + '" stroke="' + deskStroke + '" stroke-width="1.1"/>' +
+          '<rect x="' + (x + w / 2 - 32) + '" y="' + (y + h - 46) + '" width="64" height="24" rx="12" fill="' + deskFill + '" stroke="' + deskStroke + '" stroke-width="1.1"/>'
+        : '<rect x="' + (x + 26) + '" y="' + (y + 28) + '" width="66" height="24" rx="2" fill="' + deskFill + '" stroke="' + deskStroke + '" stroke-width="1.1"/>' +
+          '<circle cx="' + (x + 59) + '" cy="' + (y + 64) + '" r="6" fill="' + deskFill + '" stroke="' + deskStroke + '" stroke-width="1.1"/>' +
+          '<rect x="' + (x + w - 58) + '" y="' + (y + 28) + '" width="32" height="14" rx="2" fill="none" stroke="rgba(226,198,140,0.28)" stroke-width="1"/>';
+
+      /* Architectural dimension hairline beneath room */
+      const dimY = y + h + 16;
+      const dimLine =
+        '<line x1="' + x + '" y1="' + dimY + '" x2="' + (x + w) + '" y2="' + dimY + '" stroke="rgba(226,198,140,0.35)" stroke-width="0.8"/>' +
+        '<line x1="' + x + '" y1="' + (dimY - 3) + '" x2="' + x + '" y2="' + (dimY + 3) + '" stroke="rgba(226,198,140,0.5)" stroke-width="0.9"/>' +
+        '<line x1="' + (x + w) + '" y1="' + (dimY - 3) + '" x2="' + (x + w) + '" y2="' + (dimY + 3) + '" stroke="rgba(226,198,140,0.5)" stroke-width="0.9"/>';
+
+      return '<svg viewBox="0 0 440 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architectural floor plan for Office ' + esc(u.officeNo) + '">' +
+        '<defs>' +
+          '<pattern id="' + patId + '" width="22" height="22" patternUnits="userSpaceOnUse">' +
+            '<path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(226,198,140,0.065)" stroke-width="0.7"/>' +
+          '</pattern>' +
+          '<radialGradient id="glow-' + esc(u.id) + '" cx="50%" cy="48%" r="58%">' +
+            '<stop offset="0%" stop-color="#13294B"/>' +
+            '<stop offset="100%" stop-color="#050D1A"/>' +
+          '</radialGradient>' +
+        '</defs>' +
+        '<rect width="440" height="275" fill="url(#glow-' + esc(u.id) + ')"/>' +
+        '<rect width="440" height="275" fill="url(#' + patId + ')"/>' +
+        '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="1.5" fill="rgba(8,21,40,0.65)" stroke="' + wall + '" stroke-width="2.6"/>' +
+        doorArc + win + desks + dimLine +
+        '<text x="' + (x + w / 2) + '" y="' + (y + h + 32) + '" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="600" letter-spacing="1" fill="#E6DEC8">' + esc(fmtArea(u.areaSqFt)) + ' · SUITE ' + esc(u.officeNo) + '</text>' +
+        '</svg>';
+    }
+
+    function handleCardImgError(imgEl) {
+      if (!imgEl) return;
+      imgEl.style.display = 'none';
+      const fallback = imgEl.nextElementSibling;
+      if (fallback) fallback.style.display = 'block';
+    }
+
+    function getBranchScoped() {
+      if (state.branch === 'all') return LISTINGS;
+      return LISTINGS.filter(u => u.branch === state.branch);
+    }
+
+    function getFiltered() {
+      const q = state.search.trim().toLowerCase();
+      return LISTINGS.filter(function(u) {
+        if (state.branch !== 'all' && u.branch !== state.branch) return false;
+        if (state.hideBooked && u.status === 'BOOKED') return false;
+        if (state.status === 'available' && u.status !== 'AVAILABLE') return false;
+        if (state.status === 'booked' && u.status !== 'BOOKED') return false;
+        if (state.floor !== 'all' && u.floor !== state.floor) return false;
+        if (state.viewFilter === 'street' && u.windowView !== 'STREET VIEW') return false;
+        if (state.viewFilter === 'side' && u.windowView !== 'SIDE VIEW') return false;
+        if (q) {
+          const hay = [u.officeNo, u.branch, u.status, u.windowView, 'floor ' + u.floor, floorOrd(u.floor)].join(' ').toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      }).sort(function(a, b) {
+        if (state.sort === 'price_asc') return a.rent - b.rent;
+        if (state.sort === 'price_desc') return b.rent - a.rent;
+        if (state.sort === 'area_desc') return b.areaSqFt - a.areaSqFt;
+        if (state.sort === 'area_asc') return a.areaSqFt - b.areaSqFt;
+        if (state.sort === 'psf_asc') return (a.rent / a.areaSqFt) - (b.rent / b.areaSqFt);
+        return a.officeNo.localeCompare(b.officeNo, undefined, { numeric: true });
+      });
+    }
+
+    function renderBranchTabs() {
+      const tabs = [
+        { id: 'all', label: 'All Branches', count: LISTINGS.length },
+        { id: 'Khansaheb Business Avenue', label: 'Khansaheb Business Avenue', count: LISTINGS.filter(u => u.branch === 'Khansaheb Business Avenue').length },
+        { id: 'Al Dana Centre', label: 'Al Dana Centre', count: LISTINGS.filter(u => u.branch === 'Al Dana Centre').length }
+      ];
+      document.getElementById('branchTabs').innerHTML = tabs.map(function(t) {
+        const active = state.branch === t.id;
+        return '<button type="button" role="tab" aria-selected="' + active + '" class="branch-tab ' + (active ? 'active' : '') + '" onclick="setBranch(\'' + esc(t.id) + '\')">' +
+          esc(t.label) + ' <span class="branch-count">' + t.count + '</span></button>';
+      }).join('');
+
+      const mapBox = document.getElementById('branchMapAction');
+      if (state.branch !== 'all' && BRANCH_INFO[state.branch]) {
+        const info = BRANCH_INFO[state.branch];
+        mapBox.innerHTML = '<a href="' + info.mapUrl + '" target="_blank" rel="noopener noreferrer" class="branch-map-link">' + pinSvg + 'Open ' + esc(info.shortName) + ' in Maps</a>';
+      } else {
+        mapBox.innerHTML = '';
+      }
+    }
+
+    function renderFilterGroups() {
+      const scoped = getBranchScoped();
+      const floors = Array.from(new Set(scoped.map(u => u.floor))).sort((a, b) => Number(a) - Number(b));
+      if (state.floor !== 'all' && floors.indexOf(state.floor) === -1) {
+        state.floor = 'all';
+      }
+
+      const statusChips = [
+        ['all', 'All', scoped.length],
+        ['available', 'Available', scoped.filter(u => u.status === 'AVAILABLE').length],
+        ['booked', 'Booked', scoped.filter(u => u.status === 'BOOKED').length]
+      ];
+      const floorChips = [['all', 'Any', scoped.length]].concat(
+        floors.map(f => [f, 'Floor ' + f, scoped.filter(u => u.floor === f).length])
+      );
+      const viewChips = [
+        ['all', 'Any', scoped.length],
+        ['street', 'Street View', scoped.filter(u => u.windowView === 'STREET VIEW').length],
+        ['side', 'Side View', scoped.filter(u => u.windowView === 'SIDE VIEW').length]
+      ];
+
+      function buildChips(list, current, handler) {
+        return list.map(function(c) {
+          return '<button type="button" class="chip ' + (current === c[0] ? 'active' : '') + '" onclick="' + handler + '(\'' + c[0] + '\')">' +
+            c[1] + ' <span class="chip-num">' + c[2] + '</span></button>';
+        }).join('');
+      }
+
+      document.getElementById('filterGroups').innerHTML =
+        '<div class="filter-group"><span class="filter-label">Status</span>' + buildChips(statusChips, state.status, 'setStatus') + '</div>' +
+        '<div class="filter-group"><span class="filter-label">Floor</span>' + buildChips(floorChips, state.floor, 'setFloor') + '</div>' +
+        '<div class="filter-group"><span class="filter-label">View</span>' + buildChips(viewChips, state.viewFilter, 'setViewFilter') + '</div>';
+
+      const hasActive = state.branch !== 'all' || state.status !== 'all' || state.floor !== 'all' || state.viewFilter !== 'all' || state.search || state.hideBooked;
+      document.getElementById('resetBtn').style.display = hasActive ? 'inline' : 'none';
+    }
+
+    function renderShortlistBar() {
+      const bar = document.getElementById('shortlistBar');
+      const count = state.shortlist.length;
+      if (!count) {
+        bar.classList.remove('open');
+        document.body.classList.remove('has-shortlist');
+        return;
+      }
+      const units = state.shortlist.map(id => LISTINGS.find(u => u.id === id)).filter(Boolean);
+      document.getElementById('shortlistCount').textContent = count + (count === 1 ? ' Office Shortlisted' : ' Offices Shortlisted');
+      document.getElementById('shortlistNames').textContent = units.map(u => 'Office ' + u.officeNo + ' (' + BRANCH_INFO[u.branch].shortName + ')').join(' · ');
+      document.getElementById('shortlistWaBtn').href = waUrl(waShortlistMsg());
+      bar.classList.add('open');
+      document.body.classList.add('has-shortlist');
+    }
+
+    function renderPrintBrochure(items) {
+      const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      document.getElementById('printBrochure').innerHTML =
+        '<div class="print-masthead">' +
+          '<div><div class="print-title">Circle Point Business Center L.L.C</div>' +
+          '<div style="font-size:9.5pt; color:#CFD8E3; margin-top:3px;">Khansaheb Business Avenue (Main) &amp; Al Dana Centre (Branch) · Deira, Dubai</div></div>' +
+          '<div class="print-meta"><strong>Direct Availability List</strong><br/>' + esc(dateStr) + '<br/>Thanoof · ' + PHONE_DISPLAY + '</div>' +
+        '</div>' +
+        '<table class="print-table"><thead><tr><th>Office</th><th>Branch</th><th>Floor</th><th>Status</th><th>Area</th><th>Window View</th><th>Annual Rent</th></tr></thead><tbody>' +
+        items.map(function(u) {
+          return '<tr><td><strong>' + esc(u.officeNo) + '</strong></td><td>' + esc(u.branch) + '</td><td>' + floorOrd(u.floor) + '</td><td>' + esc(u.status) + '</td><td>' + esc(fmtArea(u.areaSqFt)) + '</td><td>' + esc(u.windowView || 'Not specified') + '</td><td>AED ' + fmtNum(u.rent) + ' / yr</td></tr>';
+        }).join('') +
+        '</tbody></table>' +
+        '<div class="print-foot">All suites include: 0% Commission (Direct from Owner) · DEWA Free · High-Speed Internet Free · Common Area Cleaning · Maintenance Support · Meeting Room Access · Pantry Access. Verified Direct Availability · Updated Dec 2026.</div>';
+    }
+
+    function renderAll() {
+      const availUnits = LISTINGS.filter(u => u.status === 'AVAILABLE');
+      const minR = Math.min.apply(null, (availUnits.length ? availUnits : LISTINGS).map(u => u.rent));
+      const minFormatted = fmtRent(minR);
+      document.getElementById('kpiTotal').textContent = LISTINGS.length;
+      document.getElementById('kpiAvail').textContent = availUnits.length;
+      document.getElementById('kpiBooked').textContent = LISTINGS.filter(u => u.status === 'BOOKED').length;
+      document.getElementById('kpiMinRent').textContent = minFormatted.text;
+
+      renderBranchTabs();
+      renderFilterGroups();
+      renderShortlistBar();
+
+      const items = getFiltered();
+      document.getElementById('resShown').textContent = items.length;
+      document.getElementById('resTotal').textContent = LISTINGS.length;
+      renderPrintBrochure(items);
+
+      const box = document.getElementById('listingsContainer');
+      if (!items.length) {
+        box.innerHTML = '<div class="empty-state"><h3>No matching suites found</h3><p style="margin-bottom:16px;">Try adjusting your branch, floor, view, or search query.</p><button type="button" class="btn btn-gold" onclick="resetFilters()">Reset filters</button></div>';
+        return;
+      }
+
+      if (state.view === 'table') {
+        box.innerHTML =
+          '<div class="table-wrap"><table class="data-table"><thead><tr>' +
+          '<th style="width:42px; text-align:center;">Pick</th><th>Office</th><th>Branch</th><th>Floor</th><th>Status</th><th>Area</th><th>View</th><th>Annual Rent</th><th>Rate</th><th>Action</th>' +
+          '</tr></thead><tbody>' +
+          items.map(function(u) {
+            const r = fmtRent(u.rent);
+            const picked = state.shortlist.indexOf(u.id) !== -1;
+            const isBooked = u.status === 'BOOKED';
+            return '<tr class="' + (isBooked ? 'row-booked ' : '') + (picked ? 'row-shortlisted' : '') + '">' +
+              '<td style="text-align:center;"><input type="checkbox" class="tbl-shortlist-chk" aria-label="Shortlist Office ' + esc(u.officeNo) + '" ' + (picked ? 'checked' : '') + ' onchange="toggleShortlist(\'' + u.id + '\')" /></td>' +
+              '<td><strong class="mono" style="cursor:pointer; color:var(--navy-ink); text-decoration:underline; text-underline-offset:3px;" onclick="openDetail(\'' + u.id + '\')">' + esc(u.officeNo) + '</strong></td>' +
+              '<td>' + esc(BRANCH_INFO[u.branch].shortName) + '</td>' +
+              '<td>' + floorOrd(u.floor) + '</td>' +
+              '<td><span class="badge ' + (isBooked ? 'badge-booked' : 'badge-available') + '">' + u.status + '</span></td>' +
+              '<td class="mono">' + esc(fmtArea(u.areaSqFt)) + '</td>' +
+              '<td>' + (u.windowView ? '<span class="badge badge-view">' + esc(u.windowView) + '</span>' : '<span class="badge badge-view-none">—</span>') + '</td>' +
+              '<td class="mono"><strong>' + r.text + '</strong> <span style="font-size:11px; color:var(--text-muted);">' + r.suffix + '</span></td>' +
+              '<td class="mono" style="font-size:12px; color:var(--text-secondary);">' + esc(fmtPsf(u)) + '</td>' +
+              '<td><a href="' + waUrl(waMsg(u)) + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm ' + (isBooked ? 'btn-muted' : 'btn-wa') + '">' + (isBooked ? 'Similar Units' : 'WhatsApp') + '</a></td>' +
+              '</tr>';
+          }).join('') +
+          '</tbody></table></div>';
+        return;
+      }
+
+      box.innerHTML = '<div class="cards-grid">' + items.map(function(u, idx) {
+        const r = fmtRent(u.rent);
+        const picked = state.shortlist.indexOf(u.id) !== -1;
+        const isBooked = u.status === 'BOOKED';
+        const delay = Math.min(idx * 28, 280);
+        const media = u.photoUrl
+          ? '<img src="' + esc(u.photoUrl) + '" alt="Office ' + esc(u.officeNo) + '" onerror="handleCardImgError(this)" />' +
+            '<div style="display:none; width:100%; height:100%;">' + blueprintSvg(u) + '</div>'
+          : blueprintSvg(u);
+
+        return '<article class="office-card ' + (isBooked ? 'is-booked ' : '') + (picked ? 'is-shortlisted' : '') + '" style="animation-delay:' + delay + 'ms;">' +
+          '<div class="card-media" onclick="openDetail(\'' + u.id + '\')">' + media +
+            '<div class="card-overlay">' +
+              '<div class="overlay-left">' +
+                '<span class="badge ' + (isBooked ? 'badge-booked' : 'badge-available') + '">' + u.status + '</span>' +
+                '<span class="badge badge-floor">' + floorOrd(u.floor) + '</span>' +
+                (u.videoUrl ? '<span class="badge badge-video">▶ Video Tour</span>' : '') +
+              '</div>' +
+              '<button type="button" class="shortlist-btn ' + (picked ? 'active' : '') + '" aria-pressed="' + picked + '" onclick="event.stopPropagation(); toggleShortlist(\'' + u.id + '\')">' +
+                (picked ? checkSvg + 'Shortlisted' : plusSvg + 'Shortlist') +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="card-body">' +
+            '<div class="card-head-row">' +
+              '<div><h3 class="office-title" onclick="openDetail(\'' + u.id + '\')">Office ' + esc(u.officeNo) + '</h3><div class="office-sub">' + esc(u.branch) + '</div></div>' +
+              '<span class="card-perk-pill">0% Comm.</span>' +
+            '</div>' +
+            '<div class="price-box">' +
+              '<div class="price-main"><span class="price-val">' + r.text + '</span><span class="price-cycle">' + r.suffix + '</span></div>' +
+              '<div class="price-sub"><span>Annual Lease</span><span class="mono">' + esc(fmtPsf(u)) + '</span></div>' +
+            '</div>' +
+            '<div class="specs-2">' +
+              '<div class="spec-box"><div class="spec-lbl">Suite Area</div><div class="spec-val mono">' + esc(fmtArea(u.areaSqFt)) + '</div></div>' +
+              '<div class="spec-box"><div class="spec-lbl">Exposure</div><div class="spec-val">' + esc(u.windowView ? u.windowView.replace(' VIEW', ' View') : 'Interior') + '</div></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="card-footer">' +
+            '<button type="button" class="btn btn-ink-outline btn-sm" style="flex:1;" onclick="openDetail(\'' + u.id + '\')">View Details</button>' +
+            '<a href="' + waUrl(waMsg(u)) + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm ' + (isBooked ? 'btn-muted' : 'btn-wa') + '" style="flex:1.15;">' + (isBooked ? 'Similar Units' : 'Inquire Now') + '</a>' +
+          '</div>' +
+        '</article>';
+      }).join('') + '</div>';
+    }
+
+    function openDetail(id, mediaTab, skipHash) {
+      const u = LISTINGS.find(x => x.id === id);
+      if (!u) return;
+      state.activeDetailId = id;
+      state.detailMedia = mediaTab ? mediaTab : (u.photoUrl ? 'photo' : 'plan');
+
+      const isBooked = u.status === 'BOOKED';
+      const picked = state.shortlist.indexOf(u.id) !== -1;
+      const bInfo = BRANCH_INFO[u.branch];
+
+      document.getElementById('detailBadges').innerHTML =
+        '<span class="badge ' + (isBooked ? 'badge-booked' : 'badge-available') + '">' + u.status + '</span>' +
+        '<span class="badge badge-floor">' + floorOrd(u.floor) + '</span>' +
+        '<span class="badge badge-available" style="text-transform:none;">0% Commission · Direct from Owner</span>';
+
+      document.getElementById('detailTitle').textContent = 'Office ' + u.officeNo;
+      document.getElementById('detailSub').innerHTML =
+        '<span>' + esc(u.branch) + ' · Circle Point Business Center L.L.C</span>' +
+        '<a href="' + bInfo.mapUrl + '" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>';
+
+      const tabs = [];
+      if (u.photoUrl) tabs.push('<button type="button" class="media-tab ' + (state.detailMedia === 'photo' ? 'active' : '') + '" onclick="openDetail(\'' + u.id + '\',\'photo\', true)">Photo</button>');
+      if (u.videoUrl) tabs.push('<button type="button" class="media-tab ' + (state.detailMedia === 'video' ? 'active' : '') + '" onclick="openDetail(\'' + u.id + '\',\'video\', true)">▶ Video Tour</button>');
+      tabs.push('<button type="button" class="media-tab ' + (state.detailMedia === 'plan' ? 'active' : '') + '" onclick="openDetail(\'' + u.id + '\',\'plan\', true)">Architectural Plan</button>');
+
+      const body = document.getElementById('detailBody');
+      body.innerHTML =
+        '<div class="media-tabs">' + tabs.join('') + '</div>' +
+        '<div class="detail-bp-wrap" id="detailMediaBox"></div>' +
+        '<div class="detail-grid">' +
+          '<div class="detail-cell"><div class="detail-lbl">Annual Rent</div><div class="detail-val mono">AED ' + fmtNum(u.rent) + ' / yr</div><div class="detail-sub">All utilities included</div></div>' +
+          '<div class="detail-cell"><div class="detail-lbl">Suite Area</div><div class="detail-val mono">' + esc(fmtArea(u.areaSqFt)) + '</div><div class="detail-sub mono">' + esc(fmtPsf(u)) + '</div></div>' +
+          '<div class="detail-cell"><div class="detail-lbl">Floor</div><div class="detail-val">' + floorOrd(u.floor) + '</div></div>' +
+          '<div class="detail-cell"><div class="detail-lbl">Window View</div><div class="detail-val">' + esc(u.windowView || 'Not specified') + '</div></div>' +
+          '<div class="detail-cell"><div class="detail-lbl">Building</div><div class="detail-val">' + esc(u.branch) + '</div><div class="detail-sub">' + esc(bInfo.subtitle) + '</div></div>' +
+          '<div class="detail-cell"><div class="detail-lbl">Status</div><div class="detail-val">' + esc(u.status) + '</div></div>' +
+          '<div class="detail-cell detail-cell-wide"><div class="detail-lbl">Included with Every Suite</div><div class="detail-val" style="color:var(--emerald-text); font-size:13px;">0% Commission (Direct from Owner) · DEWA Free · High-Speed Internet Free · Common Area Cleaning · Maintenance Support · Meeting Room Access · Pantry Access</div></div>' +
+        '</div>' +
+        (u.notes ? '<div style="margin-top:12px; font-size:13px; background:var(--surface-subtle); border:1px solid var(--border-hairline); border-left:3px solid var(--gold); border-radius:10px; padding:11px 14px;"><strong>Suite Notes:</strong> ' + esc(u.notes) + '</div>' : '');
+
+      const mediaBox = document.getElementById('detailMediaBox');
+      if (state.detailMedia === 'video' && u.videoUrl) {
+        const video = document.createElement('video');
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        if (u.photoUrl) video.poster = u.photoUrl;
+        video.src = u.videoUrl;
+        video.addEventListener('error', function() {
+          mediaBox.innerHTML =
+            blueprintSvg(u) +
+            '<div class="video-fallback-note">' +
+              '<span>Video walkthrough for Office ' + esc(u.officeNo) + ' is available directly from Thanoof.</span>' +
+              '<a href="' + waUrl(waVideoMsg(u)) + '" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm">Request Video Tour on WhatsApp</a>' +
+            '</div>';
+        });
+        mediaBox.appendChild(video);
+      } else if (state.detailMedia === 'photo' && u.photoUrl) {
+        const img = document.createElement('img');
+        img.src = u.photoUrl;
+        img.alt = 'Office ' + u.officeNo;
+        img.addEventListener('error', function() {
+          mediaBox.innerHTML = blueprintSvg(u);
+        });
+        mediaBox.appendChild(img);
+      } else {
+        mediaBox.innerHTML = blueprintSvg(u);
+      }
+
+      document.getElementById('detailFooter').innerHTML =
+        '<div class="modal-footer-left">' +
+          '<button type="button" class="btn btn-ink-outline btn-sm" id="copyLinkBtn" onclick="copyUnitLink(\'' + u.id + '\')">Copy Link</button>' +
+          '<button type="button" class="btn btn-ink-outline btn-sm" onclick="toggleShortlist(\'' + u.id + '\')">' + (picked ? '✓ Shortlisted' : '+ Shortlist') + '</button>' +
+        '</div>' +
+        '<div class="modal-footer-right">' +
+          '<a href="tel:+' + WA_NUMBER + '" class="btn btn-ink-outline btn-sm">Call ' + PHONE_DISPLAY + '</a>' +
+          '<a href="' + waUrl(waMsg(u)) + '" target="_blank" rel="noopener noreferrer" class="btn ' + (isBooked ? 'btn-gold' : 'btn-wa') + '">' +
+            (isBooked ? 'Ask for Similar Units' : 'Inquire on WhatsApp') +
+          '</a>' +
+        '</div>';
+
+      document.getElementById('detailOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+
+      if (!skipHash && window.location.hash !== '#' + id) {
+        try { history.replaceState(null, '', '#' + id); } catch (e) {}
+      }
+    }
+
+    function closeDetail(skipHash) {
+      const overlay = document.getElementById('detailOverlay');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+      state.activeDetailId = null;
+      const vid = overlay.querySelector('video');
+      if (vid) vid.pause();
+      if (!skipHash && window.location.hash) {
+        try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+      }
+    }
+
+    function copyUnitLink(id) {
+      const url = window.location.href.split('#')[0] + '#' + id;
+      const btn = document.getElementById('copyLinkBtn');
+      function markCopied() {
+        if (!btn) return;
+        btn.textContent = 'Link Copied!';
+        setTimeout(function() { if (btn) btn.textContent = 'Copy Link'; }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(markCopied).catch(function() {
+          window.prompt('Copy office link:', url);
+        });
+      } else {
+        window.prompt('Copy office link:', url);
+      }
+    }
+
+    function toggleShortlist(id) {
+      const idx = state.shortlist.indexOf(id);
+      if (idx === -1) state.shortlist.push(id);
+      else state.shortlist.splice(idx, 1);
+      saveShortlist();
+      renderAll();
+      if (state.activeDetailId === id) {
+        openDetail(id, state.detailMedia, true);
+      }
+    }
+
+    function clearShortlist() {
+      state.shortlist = [];
+      saveShortlist();
+      renderAll();
+      if (state.activeDetailId) openDetail(state.activeDetailId, state.detailMedia, true);
+    }
+
+    function setBranch(b) { state.branch = b; renderAll(); }
+    function setStatus(s) { state.status = s; renderAll(); }
+    function setFloor(f) { state.floor = f; renderAll(); }
+    function setViewFilter(v) { state.viewFilter = v; renderAll(); }
+    function toggleHideBooked() { state.hideBooked = document.getElementById('hideBookedChk').checked; renderAll(); }
+
+    function setUnit(m) {
+      state.unit = m;
+      document.getElementById('btnSqft').classList.toggle('active', m === 'sqft');
+      document.getElementById('btnSqm').classList.toggle('active', m === 'sqm');
+      renderAll();
+      if (state.activeDetailId) openDetail(state.activeDetailId, state.detailMedia, true);
+    }
+
+    function setView(m) {
+      state.view = m;
+      document.getElementById('btnCards').classList.toggle('active', m === 'cards');
+      document.getElementById('btnTable').classList.toggle('active', m === 'table');
+      renderAll();
+    }
+
+    function resetFilters() {
+      state.search = '';
+      state.branch = 'all';
+      state.status = 'all';
+      state.floor = 'all';
+      state.viewFilter = 'all';
+      state.hideBooked = false;
+      state.sort = 'office_asc';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('hideBookedChk').checked = false;
+      document.getElementById('sortSelect').value = 'office_asc';
+      renderAll();
+    }
+
+    function checkHashOpen() {
+      const hash = window.location.hash.replace(/^#/, '');
+      if (hash && LISTINGS.some(u => u.id === hash)) {
+        openDetail(hash, null, true);
+      }
+    }
+
+    document.getElementById('searchInput').addEventListener('input', function(e) { state.search = e.target.value; renderAll(); });
+    document.getElementById('sortSelect').addEventListener('change', function(e) { state.sort = e.target.value; renderAll(); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeDetail(); });
+    window.addEventListener('hashchange', checkHashOpen);
+
+    function initStickyPerks() {
+      const header = document.querySelector('.site-header');
+      const sentinel = document.getElementById('inclusionsSentinel');
+      const banner = document.getElementById('inclusionsBanner');
+      if (!header || !sentinel || !banner) return;
+
+      let ticking = false;
+      function syncSticky() {
+        const headerH = header.offsetHeight || 71;
+        document.documentElement.style.setProperty('--header-h', headerH + 'px');
+        const stuck = sentinel.getBoundingClientRect().top <= headerH + 1;
+        banner.classList.toggle('is-stuck', stuck);
+        ticking = false;
+      }
+
+      function onScrollOrResize() {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(syncSticky);
+        }
+      }
+
+      window.addEventListener('scroll', onScrollOrResize, { passive: true });
+      window.addEventListener('resize', onScrollOrResize, { passive: true });
+      syncSticky();
+    }
+
+    renderGlobalInclusions();
+    renderAll();
+    checkHashOpen();
+    initStickyPerks();
+  </script>
+</body>
+</html>
